@@ -8,6 +8,7 @@ import QpdfPage from './pages/QpdfPage'
 import RecipesPage from './pages/RecipesPage'
 import VlockyPage from './pages/recipes/breakfast/VlockyPage'
 import PeceneHroznyPage from './pages/recipes/lunch/PeceneHroznyPage'
+import CizrnovySalatPage from './pages/recipes/salads/CizrnovySalatPage'
 import BrokolicovaPage from './pages/recipes/soups/BrokolicovaPage'
 import CockovaPage from './pages/recipes/soups/CockovaPage'
 import DynovaPage from './pages/recipes/soups/DynovaPage'
@@ -35,6 +36,7 @@ function App() {
   if (hash === '#medroutines') return <MedroutinesPage />
   if (hash === '#recipes/breakfast/vlocky') return <VlockyPage />
   if (hash === '#recipes/lunch/pecene-hrozny') return <PeceneHroznyPage />
+  if (hash === '#recipes/salads/cizrnovy-salat') return <CizrnovySalatPage />
   if (hash === '#recipes/soups/spenatova') return <SpenatovaPage />
   if (hash === '#recipes/soups/cockova') return <CockovaPage />
   if (hash === '#recipes/soups/brokolicova') return <BrokolicovaPage />
