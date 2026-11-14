@@ -6,6 +6,7 @@ import MacSetupPage from './pages/MacSetupPage'
 import MedroutinesPage from './pages/MedroutinesPage'
 import QpdfPage from './pages/QpdfPage'
 import RecipesPage from './pages/RecipesPage'
+import VlockyPage from './pages/recipes/breakfast/VlockyPage'
 import PeceneHroznyPage from './pages/recipes/lunch/PeceneHroznyPage'
 import BrokolicovaPage from './pages/recipes/soups/BrokolicovaPage'
 import CockovaPage from './pages/recipes/soups/CockovaPage'
@@ -32,6 +33,7 @@ function App() {
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
   if (hash === '#medroutines') return <MedroutinesPage />
+  if (hash === '#recipes/breakfast/vlocky') return <VlockyPage />
   if (hash === '#recipes/lunch/pecene-hrozny') return <PeceneHroznyPage />
   if (hash === '#recipes/soups/spenatova') return <SpenatovaPage />
   if (hash === '#recipes/soups/cockova') return <CockovaPage />

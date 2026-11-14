@@ -1,5 +1,5 @@
 const categories = [
-  { name: 'breakfast', number: '01', className: 'breakfast', recipes: ['Vločky', 'coming soon'] },
+  { name: 'breakfast', number: '01', className: 'breakfast', recipes: ['vločky', 'coming soon'] },
   { name: 'lunch / dinner', number: '02', className: 'lunch', recipes: ['pečené hrozny', 'coming soon', 'coming soon', 'coming soon'] },
   { name: 'salads', number: '03', className: 'salads', recipes: ['coming soon', 'coming soon'] },
   { name: 'soups', number: '04', className: 'soups', recipes: ['špenátová', 'čočková', 'brokolicová', 'dýňová', 'mrkvová'] },
@@ -7,6 +7,7 @@ const categories = [
 ]
 
 const recipeLinks: Record<string, string> = {
+  'vločky': '#recipes/breakfast/vlocky',
   'pečené hrozny': '#recipes/lunch/pecene-hrozny',
   'špenátová': '#recipes/soups/spenatova',
   'čočková': '#recipes/soups/cockova',
