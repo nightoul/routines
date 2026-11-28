@@ -3,7 +3,6 @@ import './App.css'
 import HomePage from './pages/HomePage'
 import HostsPage from './pages/HostsPage'
 import MacSetupPage from './pages/MacSetupPage'
-import MedroutinesPage from './pages/MedroutinesPage'
 import QpdfPage from './pages/QpdfPage'
 import RecipesPage from './pages/RecipesPage'
 import VlockyPage from './pages/recipes/breakfast/VlockyPage'
@@ -33,7 +32,6 @@ function App() {
   if (hash === '#trim-convert') return <TrimConvertPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
-  if (hash === '#medroutines') return <MedroutinesPage />
   if (hash === '#recipes/breakfast/vlocky') return <VlockyPage />
   if (hash === '#recipes/lunch/pecene-hrozny') return <PeceneHroznyPage />
   if (hash === '#recipes/salads/cizrnovy-salat') return <CizrnovySalatPage />
