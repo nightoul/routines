@@ -1,3 +1,4 @@
+import Page from '../components/Page'
 import CopyCommand from '../components/CopyCommand'
 
 const commands = [
@@ -8,20 +9,16 @@ const commands = [
 
 function WhisperPage() {
   return (
-    <div className="site command-page compact-page">
-      <header><a className="brand" href="#">routines</a></header>
-      <main className="command-content">
-        <div className="command-stack whisper-stack">
-          {commands.map((command) => (
-            <article className="whisper-command" key={command}>
-              <code className="terminal-command">{command}</code>
-              <CopyCommand command={command} />
-            </article>
-          ))}
-        </div>
-      </main>
-      <footer><span>whisper / 03</span></footer>
-    </div>
+    <Page className="command-page compact-page" mainClassName="command-content" footer="whisper / 03">
+      <div className="command-stack whisper-stack">
+        {commands.map((command) => (
+          <article className="whisper-command" key={command}>
+            <code className="terminal-command">{command}</code>
+            <CopyCommand command={command} />
+          </article>
+        ))}
+      </div>
+    </Page>
   )
 }
 

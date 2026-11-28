@@ -1,15 +1,7 @@
+import RecipePage from '../RecipePage'
+
 function MrkvovaPage() {
-  return (
-    <div className="site recipe-page compact-page">
-      <header><a className="brand" href="#">routines</a></header>
-      <main className="recipe-content">
-        <section className="recipe-section">
-          <a className="recipe-back" href="#recipes">recepty</a>
-        </section>
-      </main>
-      <footer><span>polévky / mrkvová</span></footer>
-    </div>
-  )
+  return <RecipePage category="polévky" name="mrkvová" />
 }
 
 export default MrkvovaPage

@@ -1,15 +1,7 @@
+import RecipePage from '../RecipePage'
+
 function SpenatovaPage() {
-  return (
-    <div className="site recipe-page compact-page">
-      <header><a className="brand" href="#">routines</a></header>
-      <main className="recipe-content">
-        <section className="recipe-section">
-          <a className="recipe-back" href="#recipes">recepty</a>
-        </section>
-      </main>
-      <footer><span>polévky / špenátová</span></footer>
-    </div>
-  )
+  return <RecipePage category="polévky" name="špenátová" />
 }
 
 export default SpenatovaPage

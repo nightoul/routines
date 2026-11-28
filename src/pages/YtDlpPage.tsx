@@ -1,3 +1,4 @@
+import Page from '../components/Page'
 import CopyCommand from '../components/CopyCommand'
 
 const commands = [
@@ -8,21 +9,17 @@ const commands = [
 
 function YtDlpPage() {
   return (
-    <div className="site command-page compact-page yt-dlp-page">
-      <header><a className="brand" href="#">routines</a></header>
-      <main className="command-content">
-        <div className="command-stack">
-          <p className="command-intro">Keep yt-dlp up to date by running <code>brew upgrade yt-dlp</code> regularly. <CopyCommand command="brew upgrade yt-dlp" inline /></p>
-          {commands.map(({ title, command }) => (
-            <article className="command-item" key={title}>
-              <div className="command-heading"><h2>{title}</h2><CopyCommand command={command} /></div>
-              <code className="terminal-command">{command}</code>
-            </article>
-          ))}
-        </div>
-      </main>
-      <footer><span>yt-dlp / 02</span></footer>
-    </div>
+    <Page className="command-page compact-page yt-dlp-page" mainClassName="command-content" footer="yt-dlp / 02">
+      <div className="command-stack">
+        <p className="command-intro">Keep yt-dlp up to date by running <code>brew upgrade yt-dlp</code> regularly. <CopyCommand command="brew upgrade yt-dlp" inline /></p>
+        {commands.map(({ title, command }) => (
+          <article className="command-item" key={title}>
+            <div className="command-heading"><h2>{title}</h2><CopyCommand command={command} /></div>
+            <code className="terminal-command">{command}</code>
+          </article>
+        ))}
+      </div>
+    </Page>
   )
 }
 

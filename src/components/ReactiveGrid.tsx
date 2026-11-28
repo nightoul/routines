@@ -7,11 +7,15 @@ function ReactiveGrid() {
     if (!canvas) return
     const context = canvas.getContext('2d')
     if (!context) return
+    // With "reduce motion" turned on, the grid stays flat and never follows the pointer.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let frame = 0
     let width = 0
     let height = 0
     let pointer = { x: -500, y: -500 }
     const current = { x: -500, y: -500 }
+    // Draws only while the bend is still catching up with the pointer, then stops until the next move.
+    const start = () => { if (!frame) frame = requestAnimationFrame(draw) }
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       width = window.innerWidth
@@ -19,10 +23,18 @@ function ReactiveGrid() {
       canvas.width = width * ratio
       canvas.height = height * ratio
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      start()
     }
-    const move = (event: PointerEvent) => { pointer = { x: event.clientX, y: event.clientY } }
+    const move = (event: PointerEvent) => {
+      pointer = { x: event.clientX, y: event.clientY }
+      start()
+    }
     // The pointer left the window when it moves out to no element at all.
-    const leave = (event: PointerEvent) => { if (!event.relatedTarget) pointer = { x: -500, y: -500 } }
+    const leave = (event: PointerEvent) => {
+      if (event.relatedTarget) return
+      pointer = { x: -500, y: -500 }
+      start()
+    }
     const bend = (x: number, y: number) => {
       const dx = x - current.x
       const dy = y - current.y
@@ -33,6 +45,11 @@ function ReactiveGrid() {
     const draw = () => {
       current.x += (pointer.x - current.x) * 0.1
       current.y += (pointer.y - current.y) * 0.1
+      const settled = Math.abs(pointer.x - current.x) < 0.1 && Math.abs(pointer.y - current.y) < 0.1
+      if (settled) {
+        current.x = pointer.x
+        current.y = pointer.y
+      }
       context.clearRect(0, 0, width, height)
       context.strokeStyle = 'rgba(235, 238, 237, 0.115)'
       context.lineWidth = 1
@@ -55,13 +72,14 @@ function ReactiveGrid() {
         }
         context.stroke()
       }
-      frame = requestAnimationFrame(draw)
+      frame = settled ? 0 : requestAnimationFrame(draw)
     }
     resize()
-    draw()
     window.addEventListener('resize', resize)
-    window.addEventListener('pointermove', move)
-    document.addEventListener('pointerout', leave)
+    if (!still) {
+      window.addEventListener('pointermove', move)
+      document.addEventListener('pointerout', leave)
+    }
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
