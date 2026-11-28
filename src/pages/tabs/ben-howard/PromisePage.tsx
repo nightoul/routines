@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function PromisePage() {
-  return <TabPage artist="Ben Howard" title="Promise" />
+  return <TabPage id="ben-howard/promise" />
 }
 
 export default PromisePage

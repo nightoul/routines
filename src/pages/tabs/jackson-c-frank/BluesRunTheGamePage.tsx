@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function BluesRunTheGamePage() {
-  return <TabPage artist="Jackson C Frank" title="Blues Run the Game" />
+  return <TabPage id="jackson-c-frank/blues-run-the-game" />
 }
 
 export default BluesRunTheGamePage

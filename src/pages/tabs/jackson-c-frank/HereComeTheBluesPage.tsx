@@ -33,7 +33,7 @@ E|---------------------0-----0-----|-2-------2-----3-----3-----|-2--2--2--2--|
 
 function HereComeTheBluesPage() {
   return (
-    <TabPage artist="Jackson C Frank" title="Here Come the Blues" meta="standard tuning · capo 4 · ♩ = 100">
+    <TabPage id="jackson-c-frank/here-come-the-blues">
       <p className="tab-section">intro</p>
       <pre className="tab-sheet">{tab}</pre>
     </TabPage>

@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function SleepPage() {
-  return <TabPage artist="The Notwist" title="Sleep" />
+  return <TabPage id="the-notwist/sleep" />
 }
 
 export default SleepPage

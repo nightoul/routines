@@ -19,6 +19,8 @@ const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
 
 const byArtistThenTitle = (a: Song, b: Song) => sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title)
 
+const songHref = (song: Song) => `#tabs/${song.id}`
+
 const twoDigits = (count: number) => String(count).padStart(2, '0')
 
 function groupByLetter(list: Song[]) {
@@ -65,7 +67,7 @@ function TabsPage() {
                   <h2>{artist}</h2>
                   <ol>
                     {artistSongs.map((song) => (
-                      <li key={song.href}><a href={song.href}>{song.title}<span>↗</span></a></li>
+                      <li key={songHref(song)}><a href={songHref(song)}>{song.title}<span>↗</span></a></li>
                     ))}
                   </ol>
                 </div>
@@ -76,19 +78,23 @@ function TabsPage() {
       )}
 
       {sorted.length > 0 && view === 'table' && (
-        <table className="tabs-table">
-          <thead><tr><th>song</th><th>artist</th><th>key</th><th>capo</th></tr></thead>
-          <tbody>
-            {sorted.map((song) => (
-              <tr key={song.href}>
-                <td><a href={song.href}>{song.title}</a></td>
-                <td>{song.artist}</td>
-                <td>{song.key ?? '—'}</td>
-                <td>{song.capo ?? '—'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="tabs-table-wrap">
+          <table className="tabs-table">
+            <thead><tr><th>song</th><th>artist</th><th>tuning</th><th>key</th><th>capo</th><th>bpm</th></tr></thead>
+            <tbody>
+              {sorted.map((song) => (
+                <tr key={songHref(song)}>
+                  <td><a href={songHref(song)}>{song.title}</a></td>
+                  <td>{song.artist}</td>
+                  <td>{song.tuning ?? '—'}</td>
+                  <td>{song.key ?? '—'}</td>
+                  <td>{song.capo ?? '—'}</td>
+                  <td>{song.bpm ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </Page>
   )

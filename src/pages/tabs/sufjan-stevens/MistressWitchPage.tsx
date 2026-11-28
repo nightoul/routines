@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function MistressWitchPage() {
-  return <TabPage artist="Sufjan Stevens" title="Mistress Witch" />
+  return <TabPage id="sufjan-stevens/mistress-witch" />
 }
 
 export default MistressWitchPage

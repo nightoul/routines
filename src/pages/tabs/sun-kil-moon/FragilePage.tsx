@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function FragilePage() {
-  return <TabPage artist="Sun Kil Moon" title="Fragile" />
+  return <TabPage id="sun-kil-moon/fragile" />
 }
 
 export default FragilePage

@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function KimbiePage() {
-  return <TabPage artist="Jackson C Frank" title="Kimbie" />
+  return <TabPage id="jackson-c-frank/kimbie" />
 }
 
 export default KimbiePage

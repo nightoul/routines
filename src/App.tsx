@@ -7,12 +7,10 @@ import QpdfPage from './pages/QpdfPage'
 import RecipesPage from './pages/RecipesPage'
 import { recipes } from './pages/recipes/recipes'
 import TabsPage from './pages/TabsPage'
-import { songs } from './pages/tabs/songs'
+import { songPages } from './pages/tabs/songPages'
 import TrimConvertPage from './pages/TrimConvertPage'
 import WhisperPage from './pages/WhisperPage'
 import YtDlpPage from './pages/YtDlpPage'
-
-const subpages = [...recipes, ...songs]
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -27,8 +25,10 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  const subpage = subpages.find((entry) => entry.href === hash)
-  if (subpage) return <subpage.page />
+  const recipe = recipes.find((entry) => entry.href === hash)
+  if (recipe) return <recipe.page />
+  const song = songPages.find((entry) => `#tabs/${entry.id}` === hash)
+  if (song) return <song.page />
 
   if (hash === '#yt-dlp') return <YtDlpPage />
   if (hash === '#whisper') return <WhisperPage />

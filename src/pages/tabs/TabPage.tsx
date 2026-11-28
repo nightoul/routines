@@ -1,13 +1,27 @@
 import type { ReactNode } from 'react'
 import Page from '../../components/Page'
+import { songs, type Song } from './songs'
 
-function TabPage({ artist, title, meta, children }: { artist: string, title: string, meta?: string, children?: ReactNode }) {
+// "standard tuning · capo 4 · ♩ = 100", from whatever songs.ts knows about the song
+function songMeta({ tuning, capo, bpm }: Song) {
+  return [
+    tuning && `${tuning} tuning`,
+    capo ? `capo ${capo}` : undefined,
+    bpm && `♩ = ${bpm}`,
+  ].filter(Boolean).join(' · ')
+}
+
+function TabPage({ id, children }: { id: string, children?: ReactNode }) {
+  const song = songs.find((entry) => entry.id === id)
+  if (!song) throw new Error(`No song with id "${id}" in songs.ts`)
+  const meta = songMeta(song)
+
   return (
-    <Page className="tab-page" mainClassName="tab-content" footer={`tabs / ${artist} / ${title}`}>
+    <Page className="tab-page" mainClassName="tab-content" footer={`tabs / ${song.artist} / ${song.title}`}>
       <a className="recipe-back" href="#tabs">tabs</a>
-      <p className="tab-artist">{artist}</p>
+      <p className="tab-artist">{song.artist}</p>
       <div className="tab-heading">
-        <h2 className="tab-title">{title}</h2>
+        <h2 className="tab-title">{song.title}</h2>
         {meta && <p className="tab-meta">{meta}</p>}
       </div>
       {children}

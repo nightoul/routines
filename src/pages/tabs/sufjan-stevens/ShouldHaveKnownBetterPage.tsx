@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function ShouldHaveKnownBetterPage() {
-  return <TabPage artist="Sufjan Stevens" title="Should Have Known Better" />
+  return <TabPage id="sufjan-stevens/should-have-known-better" />
 }
 
 export default ShouldHaveKnownBetterPage

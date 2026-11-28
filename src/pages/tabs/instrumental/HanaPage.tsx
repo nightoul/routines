@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function HanaPage() {
-  return <TabPage artist="Instrumental" title="Masaaki Kishibe – Hana" />
+  return <TabPage id="instrumental/hana" />
 }
 
 export default HanaPage

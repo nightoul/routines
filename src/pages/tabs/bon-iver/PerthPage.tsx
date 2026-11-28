@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function PerthPage() {
-  return <TabPage artist="Bon Iver" title="Perth" />
+  return <TabPage id="bon-iver/perth" />
 }
 
 export default PerthPage

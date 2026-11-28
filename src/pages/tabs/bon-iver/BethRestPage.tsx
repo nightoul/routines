@@ -1,7 +1,7 @@
 import TabPage from '../TabPage'
 
 function BethRestPage() {
-  return <TabPage artist="Bon Iver" title="Beth/Rest" />
+  return <TabPage id="bon-iver/beth-rest" />
 }
 
 export default BethRestPage
