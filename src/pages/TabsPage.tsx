@@ -4,15 +4,28 @@ import { songs, type Song } from './tabs/songs'
 
 type View = 'artists' | 'table'
 
-const storageKey = 'tabs-view'
+const viewKey = 'tabs-view'
+const filterKey = 'tabs-artist-filter'
 
-function readView(): View {
+// The view is remembered for good, the artist filter only for the browser tab's session
+// (so going to a song and back keeps it). Storage can be blocked; then nothing is remembered.
+function read(storage: () => Storage, key: string) {
   try {
-    return localStorage.getItem(storageKey) === 'table' ? 'table' : 'artists'
+    return storage().getItem(key)
   } catch {
-    return 'artists'
+    return null
   }
 }
+
+function remember(storage: () => Storage, key: string, value: string) {
+  try {
+    storage().setItem(key, value)
+  } catch {
+    // not remembered
+  }
+}
+
+const readView = (): View => read(() => localStorage, viewKey) === 'table' ? 'table' : 'artists'
 
 // "The Notwist" is sorted and filed as "Notwist"
 const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
@@ -42,24 +55,32 @@ function groupByLetter(list: Song[]) {
 
 function TabsPage() {
   const [view, setView] = useState<View>(readView)
+  const [artistQuery, setArtistQuery] = useState(() => read(() => sessionStorage, filterKey) ?? '')
   const sorted = [...songs].sort(byArtistThenTitle)
+  const query = artistQuery.trim().toLowerCase()
+  const tableSongs = sorted.filter((song) => song.artist.toLowerCase().includes(query))
   const artistCount = new Set(songs.filter((song) => !isInstrumental(song)).map((song) => song.artist)).size
 
   const choose = (next: View) => {
     setView(next)
-    try {
-      localStorage.setItem(storageKey, next)
-    } catch {
-      // the choice just won't be remembered
-    }
+    remember(() => localStorage, viewKey, next)
   }
+
+  const filter = (next: string) => {
+    setArtistQuery(next)
+    remember(() => sessionStorage, filterKey, next)
+  }
+
+  const viewSwitch = (
+    <div className="tabs-switch" role="group" aria-label="View">
+      <button type="button" aria-pressed={view === 'artists'} onClick={() => choose('artists')}>a–z</button>
+      <button type="button" aria-pressed={view === 'table'} onClick={() => choose('table')}>table</button>
+    </div>
+  )
 
   return (
     <Page className="tabs-page" mainClassName="tabs-content" footer={`tabs / 08 · ${twoDigits(artistCount)} artists / ${twoDigits(songs.length)} songs`}>
-      <div className="tabs-switch" role="group" aria-label="View">
-        <button type="button" aria-pressed={view === 'artists'} onClick={() => choose('artists')}>a–z</button>
-        <button type="button" aria-pressed={view === 'table'} onClick={() => choose('table')}>table</button>
-      </div>
+      {view === 'artists' && <div className="tabs-toolbar">{viewSwitch}</div>}
 
       {sorted.length === 0 && <p className="tabs-empty">coming soon</p>}
 
@@ -86,20 +107,36 @@ function TabsPage() {
       {sorted.length > 0 && view === 'table' && (
         <div className="tabs-table-wrap">
           <table className="tabs-table">
-            <thead><tr><th>song</th><th>artist</th><th>tuning</th><th>key</th><th>capo</th><th>bpm</th></tr></thead>
+            <thead>
+              {/* the view switch and the artist filter share one row, so the filter lines up with the artist column */}
+              <tr className="tabs-filter-row">
+                <td>{viewSwitch}</td>
+                <td>
+                  <input
+                    className="tabs-filter"
+                    type="search"
+                    placeholder="filter artist"
+                    aria-label="Filter by artist"
+                    value={artistQuery}
+                    onChange={(event) => filter(event.target.value)}
+                  />
+                </td>
+                <td colSpan={2} />
+              </tr>
+              <tr><th>song</th><th>artist</th><th>album</th><th>tuning</th></tr>
+            </thead>
             <tbody>
-              {sorted.map((song) => (
+              {tableSongs.map((song) => (
                 <tr key={songHref(song)}>
-                  <td><a href={songHref(song)}>{song.title}</a></td>
+                  <td><a href={songHref(song)} title={song.title}>{song.title}</a></td>
                   <td>{song.artist}</td>
+                  <td>{song.album ?? '—'}</td>
                   <td>{song.tuning ?? '—'}</td>
-                  <td>{song.key ?? '—'}</td>
-                  <td>{song.capo ?? '—'}</td>
-                  <td>{song.bpm ?? '—'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {tableSongs.length === 0 && <p className="tabs-empty tabs-no-match">no artist matches “{artistQuery.trim()}”</p>}
         </div>
       )}
     </Page>
