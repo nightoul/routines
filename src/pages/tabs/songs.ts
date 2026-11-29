@@ -25,5 +25,5 @@ export const songs: Song[] = [
   { id: 'sufjan-stevens/should-have-known-better', title: 'Should Have Known Better', artist: 'Sufjan Stevens', tuning: 'Nashville', capo: 7, bpm: 90 },
   { id: 'sun-kil-moon/fragile', title: 'Fragile', artist: 'Sun Kil Moon', tuning: 'standard', capo: 0, bpm: 120 },
   { id: 'sun-kil-moon/glen-tipton', title: 'Glen Tipton', artist: 'Sun Kil Moon', tuning: 'drop D', capo: 3, bpm: 155 },
-  { id: 'the-notwist/sleep', title: 'Sleep', artist: 'The Notwist' },
+  { id: 'the-notwist/sleep', title: 'Sleep', artist: 'The Notwist', tuning: 'DGDGAD', key: 'Bb major', capo: 5 },
 ]

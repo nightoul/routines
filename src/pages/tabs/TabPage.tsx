@@ -2,9 +2,10 @@ import type { ReactNode } from 'react'
 import Page from '../../components/Page'
 import { songs, type Song } from './songs'
 
-// "standard tuning · capo 4 · ♩ = 100", from whatever songs.ts knows about the song
-function songMeta({ tuning, capo, bpm }: Song) {
+// "Bb major · standard tuning · capo 4 · ♩ = 100", from whatever songs.ts knows about the song
+function songMeta({ key, tuning, capo, bpm }: Song) {
   return [
+    key,
     tuning && `${tuning} tuning`,
     capo ? `capo ${capo}` : undefined,
     bpm && `♩ = ${bpm}`,

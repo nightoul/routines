@@ -17,7 +17,13 @@ function readView(): View {
 // "The Notwist" is sorted and filed as "Notwist"
 const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
 
-const byArtistThenTitle = (a: Song, b: Song) => sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title)
+// Instrumentals come before A, under a "♪ instrumental" marker instead of an artist heading
+const isInstrumental = (song: Song) => song.artist === 'Instrumental'
+
+const byArtistThenTitle = (a: Song, b: Song) =>
+  Number(isInstrumental(b)) - Number(isInstrumental(a))
+  || sortName(a.artist).localeCompare(sortName(b.artist))
+  || a.title.localeCompare(b.title)
 
 const songHref = (song: Song) => `#tabs/${song.id}`
 
@@ -26,7 +32,7 @@ const twoDigits = (count: number) => String(count).padStart(2, '0')
 function groupByLetter(list: Song[]) {
   const letters = new Map<string, Map<string, Song[]>>()
   for (const song of list) {
-    const letter = sortName(song.artist)[0].toUpperCase()
+    const letter = isInstrumental(song) ? '♪ instrumental' : sortName(song.artist)[0].toUpperCase()
     const artists = letters.get(letter) ?? new Map<string, Song[]>()
     artists.set(song.artist, [...(artists.get(song.artist) ?? []), song])
     letters.set(letter, artists)
@@ -37,7 +43,7 @@ function groupByLetter(list: Song[]) {
 function TabsPage() {
   const [view, setView] = useState<View>(readView)
   const sorted = [...songs].sort(byArtistThenTitle)
-  const artistCount = new Set(songs.map((song) => song.artist)).size
+  const artistCount = new Set(songs.filter((song) => !isInstrumental(song)).map((song) => song.artist)).size
 
   const choose = (next: View) => {
     setView(next)
@@ -64,7 +70,7 @@ function TabsPage() {
               <span>{letter}</span>
               {[...artists].map(([artist, artistSongs]) => (
                 <div className="tabs-artist" key={artist}>
-                  <h2>{artist}</h2>
+                  {artist !== 'Instrumental' && <h2>{artist}</h2>}
                   <ol>
                     {artistSongs.map((song) => (
                       <li key={songHref(song)}><a href={songHref(song)}>{song.title}<span>↗</span></a></li>
