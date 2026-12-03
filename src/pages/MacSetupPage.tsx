@@ -31,7 +31,7 @@ const whisperInstallCommands = [
   'python -m pip install --upgrade pip',
   'python -m pip install -U openai-whisper',
 ]
-const applications = [
+const apps = [
   'Ableton', 'Audacity', 'Brave', 'Claude', 'Doppler Transfer', 'Pages', 'PDFgear',
   'QuickTime Player', 'TextEdit', 'Todoist', 'Typora', 'Visual Studio Code', 'VLC', 'Vuze',
   'WhatsApp',
@@ -196,8 +196,8 @@ function MacSetupPage() {
       <section className="setup-section" id="apps-and-plugins" aria-labelledby="apps-and-plugins-title">
         <div className="setup-section-heading"><p>05 / apps and plugins</p><h2 id="apps-and-plugins-title">Apps and plugins</h2></div>
         <article className="preference-group">
-          <ul className="application-grid">
-            {applications.map((name) => <li key={name}>{name}</li>)}
+          <ul className="app-chips">
+            {apps.map((name) => <li key={name}>{name}</li>)}
           </ul>
         </article>
       </section>
