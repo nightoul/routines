@@ -31,6 +31,11 @@ const whisperInstallCommands = [
   'python -m pip install --upgrade pip',
   'python -m pip install -U openai-whisper',
 ]
+const applications = [
+  'Ableton', 'Audacity', 'Brave', 'Claude', 'Doppler Transfer', 'Pages', 'PDFgear',
+  'QuickTime Player', 'TextEdit', 'Todoist', 'Typora', 'Visual Studio Code', 'VLC', 'Vuze',
+  'WhatsApp',
+]
 
 function SetupCode({ command, multiline = false }: { command: string, multiline?: boolean }) {
   return <div className={`setup-command${multiline ? ' multiline-command' : ''}`}><code>{command}</code><CopyCommand command={command} /></div>
@@ -55,7 +60,7 @@ function MacSetupPage() {
         <a href="#mac-setup/textedit">02 / textedit & typora</a>
         <a href="#mac-setup/terminal">03 / terminal</a>
         <a href="#mac-setup/homebrew">04 / homebrew</a>
-        <a href="#mac-setup/applications">05 / applications</a>
+        <a href="#mac-setup/apps-and-plugins">05 / apps and plugins</a>
         <a href="#mac-setup/vs-code">06 / vs code</a>
         <a href="#mac-setup/whisper">07 / whisper</a>
         <a href="#mac-setup/python-scripts">08 / python scripts</a>
@@ -188,19 +193,11 @@ function MacSetupPage() {
         </article>
       </section>
 
-      <section className="setup-section" id="applications" aria-labelledby="applications-title">
-        <div className="setup-section-heading"><p>05 / applications</p><h2 id="applications-title">Applications</h2></div>
-        <article className="preference-group application-list">
-          <ul>
-            <li>Ableton</li>
-            <li>Apple Creator Studio apps</li>
-            <li>Anatomy 3D Atlas</li>
-            <li>PDFgear</li>
-            <li>Todoist</li>
-            <li>Typora</li>
-            <li>Visual Studio Code</li>
-            <li>VLC</li>
-            <li>Vuze</li>
+      <section className="setup-section" id="apps-and-plugins" aria-labelledby="apps-and-plugins-title">
+        <div className="setup-section-heading"><p>05 / apps and plugins</p><h2 id="apps-and-plugins-title">Apps and plugins</h2></div>
+        <article className="preference-group">
+          <ul className="application-grid">
+            {applications.map((name) => <li key={name}>{name}</li>)}
           </ul>
         </article>
       </section>
