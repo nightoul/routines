@@ -46,7 +46,7 @@ const plugins = [
     ['Serum', 'Xfer Records', 'https://xferrecords.com'],
   ]],
   ['effects', [
-    ['bx_solo', 'Brainworx', 'https://www.plugin-alliance.com/collections/brainworx'],
+    ['bx_solo', 'Brainworx', 'https://www.plugin-alliance.com/products/bx_solo'],
     ['Deelay', 'Sixth Sample', 'https://sixthsample.com'],
     ['Filterstep', 'Audiomodern', 'https://audiomodern.com'],
     ['Origin', 'Cymatics', 'https://cymatics.fm'],
