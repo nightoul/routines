@@ -229,6 +229,7 @@ function MacSetupPage() {
               </ul>
             </div>
           ))}
+          <p className="plugin-note">Worth exploring: puremagnetik, UAD, Unison</p>
         </article>
       </section>
 
