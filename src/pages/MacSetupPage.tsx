@@ -40,6 +40,7 @@ const apps = [
 const plugins = [
   ['software instruments', [
     ['Arturia V Collection', 'Arturia', 'https://www.arturia.com'],
+    ['Granulizer 2', 'Inertia Sound Systems', 'https://www.inertiasoundsystems.com'],
     ['Keyscape', 'Spectrasonics', 'https://www.spectrasonics.net'],
     ['Omnisphere', 'Spectrasonics', 'https://www.spectrasonics.net'],
     ['Serum', 'Xfer Records', 'https://xferrecords.com'],
