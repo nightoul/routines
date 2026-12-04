@@ -36,6 +36,21 @@ const apps = [
   'QuickTime Player', 'TextEdit', 'Todoist', 'Typora', 'Visual Studio Code', 'VLC', 'Vuze',
   'WhatsApp',
 ]
+// [group, [plugin, company, company's site][]]
+const plugins = [
+  ['software instruments', [
+    ['Arturia V Collection', 'Arturia', 'https://www.arturia.com'],
+    ['Keyscape', 'Spectrasonics', 'https://www.spectrasonics.net'],
+    ['Omnisphere', 'Spectrasonics', 'https://www.spectrasonics.net'],
+    ['Serum', 'Xfer Records', 'https://xferrecords.com'],
+  ]],
+  ['effects', [
+    ['bx_solo', 'Brainworx', 'https://www.plugin-alliance.com/collections/brainworx'],
+    ['Deelay', 'Sixth Sample', 'https://sixthsample.com'],
+    ['Filterstep', 'Audiomodern', 'https://audiomodern.com'],
+    ['Origin', 'Cymatics', 'https://cymatics.fm'],
+  ]],
+] as const
 
 function SetupCode({ command, multiline = false }: { command: string, multiline?: boolean }) {
   return <div className={`setup-command${multiline ? ' multiline-command' : ''}`}><code>{command}</code><CopyCommand command={command} /></div>
@@ -196,9 +211,23 @@ function MacSetupPage() {
       <section className="setup-section" id="apps-and-plugins" aria-labelledby="apps-and-plugins-title">
         <div className="setup-section-heading"><p>05 / apps and plugins</p><h2 id="apps-and-plugins-title">Apps and plugins</h2></div>
         <article className="preference-group">
+          <h3><span>1</span> Apps</h3>
           <ul className="app-chips">
             {apps.map((name) => <li key={name}>{name}</li>)}
           </ul>
+        </article>
+        <article className="preference-group">
+          <h3><span>2</span> Plugins</h3>
+          {plugins.map(([group, list]) => (
+            <div className="plugin-group" key={group}>
+              <p>{group}</p>
+              <ul className="app-chips plugin-chips">
+                {list.map(([name, company, url]) => (
+                  <li key={name}><a href={url} target="_blank" rel="noreferrer">{name}<span>{company} ↗</span></a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </article>
       </section>
 
