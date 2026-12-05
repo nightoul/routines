@@ -1,5 +1,4 @@
-import TabPage from '../TabPage'
-import TabSheet from '../TabSheet'
+import TabSheet from '../../TabSheet'
 
 // h = hammer-on, p = pull-off, / and \ = slide up and down
 const sections = [
@@ -30,11 +29,7 @@ D|---0-----0-----0------0-----0-----0-----------|
 ]
 
 function PaganAngelPage() {
-  return (
-    <TabPage id="iron-and-wine/pagan-angel">
-      {sections.map(([label, tab]) => <TabSheet key={label} label={label}>{tab}</TabSheet>)}
-    </TabPage>
-  )
+  return sections.map(([label, tab]) => <TabSheet key={label} label={label}>{tab}</TabSheet>)
 }
 
 export default PaganAngelPage

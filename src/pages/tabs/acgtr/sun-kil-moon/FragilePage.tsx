@@ -1,5 +1,4 @@
-import TabPage from '../TabPage'
-import TabSheet from '../TabSheet'
+import TabSheet from '../../TabSheet'
 
 const tab = `
 E |------------|------------|------------|------------|
@@ -11,11 +10,7 @@ E |-3----------|-5----------|-7----------|-5----------|
 `
 
 function FragilePage() {
-  return (
-    <TabPage id="sun-kil-moon/fragile">
-      <TabSheet>{tab}</TabSheet>
-    </TabPage>
-  )
+  return <TabSheet>{tab}</TabSheet>
 }
 
 export default FragilePage

@@ -7,8 +7,7 @@ import QpdfPage from './pages/QpdfPage'
 import RecipesPage from './pages/RecipesPage'
 import { recipes } from './pages/recipes/recipes'
 import TabsPage from './pages/TabsPage'
-import { songPages } from './pages/tabs/songPages'
-import { songs } from './pages/tabs/songs'
+import { findTabsRoute } from './pages/tabs/collections'
 import TabPage from './pages/tabs/TabPage'
 import TrimConvertPage from './pages/TrimConvertPage'
 import WhisperPage from './pages/WhisperPage'
@@ -29,11 +28,6 @@ function App() {
 
   const recipe = recipes.find((entry) => entry.href === hash)
   if (recipe) return <recipe.page />
-  const song = songs.find((entry) => `#tabs/${entry.id}` === hash)
-  if (song) {
-    const content = songPages.find((entry) => entry.id === song.id)
-    return content ? <content.page /> : <TabPage id={song.id} />
-  }
 
   if (hash === '#yt-dlp') return <YtDlpPage />
   if (hash === '#whisper') return <WhisperPage />
@@ -42,7 +36,10 @@ function App() {
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
   if (hash.startsWith('#recipes')) return <RecipesPage />
-  if (hash.startsWith('#tabs')) return <TabsPage />
+  if (hash.startsWith('#tabs')) {
+    const { collection, song } = findTabsRoute(hash)
+    return song ? <TabPage collection={collection} song={song} /> : <TabsPage collection={collection} />
+  }
   return <HomePage />
 }
 

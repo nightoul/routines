@@ -1,33 +1,29 @@
-import type { ReactNode } from 'react'
 import Page from '../../components/Page'
-import { songs, type Song } from './songs'
+import { collectionHref, type Collection } from './collections'
+import type { Song } from './song'
 
-// "D G D G A D · capo 5 · ♩ = 100", from whatever songs.ts knows about the song;
-// a song without a capo says "no capo"
-function songDetails({ tuning, capo, bpm }: Song) {
+// Guitar songs: "D G D G A D · capo 5 · ♩ = 100", where a song without a capo says "no capo".
+// Others: just "♩ = 100", if known.
+function songDetails({ tuning, capo, bpm }: Song, guitar: boolean) {
   return [
-    tuning,
-    capo ? `capo ${capo}` : 'no capo',
+    guitar && tuning,
+    guitar && (capo ? `capo ${capo}` : 'no capo'),
     bpm && `♩ = ${bpm}`,
   ].filter(Boolean).join(' · ')
 }
 
-function TabPage({ id, children }: { id: string, children?: ReactNode }) {
-  const song = songs.find((entry) => entry.id === id)
-  if (!song) throw new Error(`No song with id "${id}" in songs.ts`)
-  const details = songDetails(song)
-
+function TabPage({ collection, song }: { collection: Collection, song: Song }) {
   return (
-    <Page className="tab-page" mainClassName="tab-content" footer={`tabs / ${song.artist} / ${song.title}`}>
-      <a className="recipe-back" href="#tabs">tabs</a>
+    <Page className="tab-page" mainClassName="tab-content" footer={`tabs & sheets / ${song.artist} / ${song.title}`}>
+      <a className="recipe-back" href={collectionHref(collection)}>{collection.name}</a>
       <p className="tab-artist">{song.artist}</p>
       <div className="tab-heading">
         {/* title on the left, tuning and capo in the middle, key on the right */}
         <h2 className="tab-title">{song.title}</h2>
-        <p className="tab-details">{details}</p>
+        <p className="tab-details">{songDetails(song, collection.guitar)}</p>
         <p className="tab-key">key of {song.key ?? '?'}</p>
       </div>
-      {children}
+      {song.page && <song.page />}
     </Page>
   )
 }

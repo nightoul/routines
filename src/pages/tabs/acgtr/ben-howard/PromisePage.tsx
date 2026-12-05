@@ -1,5 +1,4 @@
-import TabPage from '../TabPage'
-import TabSheet from '../TabSheet'
+import TabSheet from '../../TabSheet'
 
 // p = pull-off
 const sections = [
@@ -51,11 +50,7 @@ C|--9---------9--------9-------9------9---9--------9---|--9---------9--------9--
 ]
 
 function PromisePage() {
-  return (
-    <TabPage id="ben-howard/promise">
-      {sections.map(([label, tab]) => <TabSheet key={label} label={label}>{tab}</TabSheet>)}
-    </TabPage>
-  )
+  return sections.map(([label, tab]) => <TabSheet key={label} label={label}>{tab}</TabSheet>)
 }
 
 export default PromisePage
