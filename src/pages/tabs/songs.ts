@@ -19,7 +19,7 @@ export const songs: Song[] = [
   { id: 'jackson-c-frank/here-come-the-blues', title: 'Here Come the Blues', artist: 'Jackson C Frank', album: 'Jackson C. Frank' },
   { id: 'sufjan-stevens/all-of-me-wants-all-of-you', title: 'All of Me Wants All of You', artist: 'Sufjan Stevens', album: 'Carrie & Lowell' },
   { id: 'sufjan-stevens/mistress-witch', title: 'The Mistress Witch from McClure (Or, The Mind That Knows Itself)', artist: 'Sufjan Stevens', album: 'The Avalanche', capo: 6 },
-  { id: 'sun-kil-moon/fragile', title: 'Fragile', artist: 'Sun Kil Moon' },
+  { id: 'sun-kil-moon/fragile', title: 'Fragile', artist: 'Sun Kil Moon', tuning: 'E C D G C E' },
   { id: 'sun-kil-moon/glen-tipton', title: 'Glen Tipton', artist: 'Sun Kil Moon', album: 'Ghosts of the Great Highway' },
-  { id: 'the-notwist/sleep', title: 'Sleep', artist: 'The Notwist', album: 'The Devil, You + Me', tuning: 'DGDGAD', key: 'Bb major', capo: 5 },
+  { id: 'the-notwist/sleep', title: 'Sleep', artist: 'The Notwist', album: 'The Devil, You + Me', tuning: 'D G D G A D', key: 'Bb major', capo: 5 },
 ]
