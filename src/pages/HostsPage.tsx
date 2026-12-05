@@ -13,7 +13,7 @@ function CommandBlock({ command }: { command: string }) {
 
 function HostsPage() {
   return (
-    <Page className="command-page compact-page" mainClassName="command-content hosts-content" footer="etc / hosts / 07">
+    <Page className="command-page compact-page" mainClassName="command-content hosts-content" footer="etc / hosts / 06">
       <section className="hosts-group" aria-label="Instagram hosts file instructions">
         <ol><li>Open the hosts file:</li></ol>
         <CommandBlock command={commands.open} />

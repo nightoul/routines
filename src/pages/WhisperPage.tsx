@@ -10,7 +10,7 @@ const commands = [
 function WhisperPage() {
   return (
     <Page className="command-page compact-page" mainClassName="command-content" footer="whisper / 03">
-      <div className="command-stack whisper-stack">
+      <div className="command-stack">
         {commands.map((command) => (
           <article className="whisper-command" key={command}>
             <code className="terminal-command">{command}</code>

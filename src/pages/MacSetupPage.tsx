@@ -70,7 +70,7 @@ function MacSetupPage() {
   }, [])
 
   return (
-    <Page className="setup-page" mainClassName="setup-content" footer="mac setup / 06">
+    <Page className="setup-page" mainClassName="setup-content" footer="mac setup / 05">
       <nav className="setup-nav" aria-label="Mac setup sections">
         <a href="#mac-setup/mac">01 / mac</a>
         <a href="#mac-setup/textedit">02 / textedit & typora</a>

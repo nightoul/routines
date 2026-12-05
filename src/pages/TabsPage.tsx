@@ -68,7 +68,7 @@ function SongTable({ collection }: { collection: Collection }) {
   const shown = sorted.filter((song) =>
     (artist === '' || song.artist === artist) && (tuning === '' || song.tuning === tuning))
 
-  if (sorted.length === 0) return <p className="tabs-no-match">no songs yet</p>
+  if (sorted.length === 0) return <p className="empty-note">no songs yet</p>
 
   return (
     <div className="tabs-table-wrap">
@@ -94,7 +94,7 @@ function SongTable({ collection }: { collection: Collection }) {
           ))}
         </tbody>
       </table>
-      {shown.length === 0 && <p className="tabs-no-match">no songs match these filters</p>}
+      {shown.length === 0 && <p className="empty-note">no songs match these filters</p>}
     </div>
   )
 }
@@ -103,8 +103,8 @@ function TabsPage({ collection }: { collection: Collection }) {
   const artistCount = new Set(collection.songs.map((song) => song.artist)).size
 
   return (
-    <Page className="tabs-page" mainClassName="tabs-content" footer={`tabs & sheets / 08 · ${twoDigits(artistCount)} artists / ${twoDigits(collection.songs.length)} songs`}>
-      <nav className="tabs-switch" aria-label="Tables">
+    <Page className="tabs-page" mainClassName="tabs-content" footer={`tabs & sheets / 07 · ${twoDigits(artistCount)} artists / ${twoDigits(collection.songs.length)} songs`}>
+      <nav className="page-switch" aria-label="Tables">
         {collections.map((entry) => (
           <a key={entry.id} href={collectionHref(entry)} aria-current={entry === collection ? 'page' : undefined}>{entry.name}</a>
         ))}

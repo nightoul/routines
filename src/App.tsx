@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import GearPage from './pages/GearPage'
 import HomePage from './pages/HomePage'
 import HostsPage from './pages/HostsPage'
 import MacSetupPage from './pages/MacSetupPage'
@@ -9,9 +10,8 @@ import { recipes } from './pages/recipes/recipes'
 import TabsPage from './pages/TabsPage'
 import { findTabsRoute } from './pages/tabs/collections'
 import TabPage from './pages/tabs/TabPage'
-import TrimConvertPage from './pages/TrimConvertPage'
 import WhisperPage from './pages/WhisperPage'
-import YtDlpPage from './pages/YtDlpPage'
+import YtDlpFfmpegPage from './pages/YtDlpFfmpegPage'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -29,10 +29,12 @@ function App() {
   const recipe = recipes.find((entry) => entry.href === hash)
   if (recipe) return <recipe.page />
 
-  if (hash === '#yt-dlp') return <YtDlpPage />
+  if (hash === '#gear') return <GearPage />
+  // #yt-dlp and #trim-convert were separate pages before
+  if (hash === '#yt-dlp-ffmpeg' || hash === '#yt-dlp') return <YtDlpFfmpegPage section="yt-dlp" />
+  if (hash === '#yt-dlp-ffmpeg/ffmpeg' || hash === '#trim-convert') return <YtDlpFfmpegPage section="ffmpeg" />
   if (hash === '#whisper') return <WhisperPage />
   if (hash === '#qpdf') return <QpdfPage />
-  if (hash === '#trim-convert') return <TrimConvertPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
   if (hash.startsWith('#recipes')) return <RecipesPage />
