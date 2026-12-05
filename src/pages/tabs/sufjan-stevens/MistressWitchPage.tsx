@@ -1,13 +1,14 @@
 import TabPage from '../TabPage'
+import TabSheet from '../TabSheet'
 
 const chords = `
 chords: C, F, Am, G
-`.trim()
+`
 
 function MistressWitchPage() {
   return (
     <TabPage id="sufjan-stevens/mistress-witch">
-      <pre className="tab-sheet">{chords}</pre>
+      <TabSheet>{chords}</TabSheet>
     </TabPage>
   )
 }

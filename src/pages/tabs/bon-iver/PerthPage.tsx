@@ -1,4 +1,5 @@
 import TabPage from '../TabPage'
+import TabSheet from '../TabSheet'
 
 // h = hammer-on, p = pull-off; first four bars, without ties and bends
 const tab = `
@@ -15,12 +16,12 @@ F#|-------------4-----------|--------------------------0------|
 D#|-------------------------|---------------------------------|
 B |-------------------------|---------------------------------|
 E |-4--------4--------------|---------------------------------|
-`.trim()
+`
 
 function PerthPage() {
   return (
     <TabPage id="bon-iver/perth">
-      <pre className="tab-sheet">{tab}</pre>
+      <TabSheet>{tab}</TabSheet>
     </TabPage>
   )
 }

@@ -1,4 +1,5 @@
 import TabPage from '../TabPage'
+import TabSheet from '../TabSheet'
 
 // h = hammer-on, p = pull-off, (n) = note tied over from the previous bar
 const tab = `
@@ -29,13 +30,12 @@ G|------------------------0-----2--|-(2)--2-----3-----3-----2--|-------------|
 D|------------------------0-----1--|-(1)--1-----2-----2-----1--|-------------|
 A|-0---------0---------------------|---------------------------|-------------|
 E|---------------------0-----0-----|-2-------2-----3-----3-----|-2--2--2--2--|
-`.trim()
+`
 
 function HereComeTheBluesPage() {
   return (
     <TabPage id="jackson-c-frank/here-come-the-blues">
-      <p className="tab-section">intro</p>
-      <pre className="tab-sheet">{tab}</pre>
+      <TabSheet label="intro">{tab}</TabSheet>
     </TabPage>
   )
 }

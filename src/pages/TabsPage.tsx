@@ -34,60 +34,54 @@ const songHref = (song: Song) => `#tabs/${song.id}`
 const twoDigits = (count: number) => String(count).padStart(2, '0')
 
 const sorted = [...songs].sort(byArtistThenTitle)
+const artists = [...new Set(sorted.map((song) => song.artist))]
 const tunings = [...new Set(songs.flatMap((song) => song.tuning ?? []))].sort()
-const artistCount = new Set(songs.map((song) => song.artist)).size
+
+// A remembered filter, '' meaning "all". A saved value that's no longer among the options
+// (the song was removed) also counts as "all".
+function useFilter(key: string, options: string[]) {
+  const [value, setValue] = useState(() => {
+    const saved = read(key)
+    return options.includes(saved) ? saved : ''
+  })
+  const choose = (next: string) => {
+    setValue(next)
+    remember(key, next)
+  }
+  return [value, choose] as const
+}
+
+type ChooserProps = { label: string, all: string, options: string[], value: string, onChoose: (value: string) => void }
+
+function Chooser({ label, all, options, value, onChoose }: ChooserProps) {
+  return (
+    <div className="tabs-chooser">
+      {value && <button type="button" className="tabs-reset" aria-label={`Show ${all}`} onClick={() => onChoose('')}>reset ×</button>}
+      <select className="tabs-filter" aria-label={label} value={value} onChange={(event) => onChoose(event.target.value)}>
+        <option value="">{all}</option>
+        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+      </select>
+    </div>
+  )
+}
 
 function TabsPage() {
-  const [artistQuery, setArtistQuery] = useState(() => read(artistKey))
-  // a tuning that's no longer in songs.ts counts as "all tunings"
-  const [tuning, setTuning] = useState(() => {
-    const saved = read(tuningKey)
-    return tunings.includes(saved) ? saved : ''
-  })
-  const query = artistQuery.trim().toLowerCase()
+  const [artist, setArtist] = useFilter(artistKey, artists)
+  const [tuning, setTuning] = useFilter(tuningKey, tunings)
   const shown = sorted.filter((song) =>
-    song.artist.toLowerCase().includes(query) && (tuning === '' || song.tuning === tuning))
-
-  const filterArtist = (next: string) => {
-    setArtistQuery(next)
-    remember(artistKey, next)
-  }
-
-  const filterTuning = (next: string) => {
-    setTuning(next)
-    remember(tuningKey, next)
-  }
+    (artist === '' || song.artist === artist) && (tuning === '' || song.tuning === tuning))
 
   return (
-    <Page className="tabs-page" mainClassName="tabs-content" footer={`tabs / 08 · ${twoDigits(artistCount)} artists / ${twoDigits(songs.length)} songs`}>
+    <Page className="tabs-page" mainClassName="tabs-content" footer={`tabs / 08 · ${twoDigits(artists.length)} artists / ${twoDigits(songs.length)} songs`}>
       <div className="tabs-table-wrap">
         <table className="tabs-table">
           <thead>
             {/* each filter sits above the column it filters */}
             <tr className="tabs-filter-row">
               <td />
-              <td>
-                <input
-                  className="tabs-filter"
-                  type="search"
-                  placeholder="filter artist"
-                  aria-label="Filter by artist"
-                  value={artistQuery}
-                  onChange={(event) => filterArtist(event.target.value)}
-                />
-              </td>
+              <td><Chooser label="Filter by artist" all="all artists" options={artists} value={artist} onChoose={setArtist} /></td>
               <td />
-              <td>
-                <select
-                  className="tabs-filter tabs-tuning-filter"
-                  aria-label="Filter by tuning"
-                  value={tuning}
-                  onChange={(event) => filterTuning(event.target.value)}
-                >
-                  <option value="">all tunings</option>
-                  {tunings.map((name) => <option key={name} value={name}>{name}</option>)}
-                </select>
-              </td>
+              <td><Chooser label="Filter by tuning" all="all tunings" options={tunings} value={tuning} onChoose={setTuning} /></td>
             </tr>
             <tr><th>song</th><th>artist</th><th>album</th><th>tuning</th></tr>
           </thead>

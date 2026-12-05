@@ -1,4 +1,5 @@
 import TabPage from '../TabPage'
+import TabSheet from '../TabSheet'
 
 const tab = `
 E |------------|------------|------------|------------|
@@ -7,12 +8,12 @@ G |----------0-|------------|----------0-|------------|
 D |----2-------|----3-------|----0-------|----3-------|
 C |-------0----|-------0----|-------0----|-------0----|
 E |-3----------|-5----------|-7----------|-5----------|
-`.trim()
+`
 
 function FragilePage() {
   return (
     <TabPage id="sun-kil-moon/fragile">
-      <pre className="tab-sheet">{tab}</pre>
+      <TabSheet>{tab}</TabSheet>
     </TabPage>
   )
 }
