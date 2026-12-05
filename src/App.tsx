@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import GearPage from './pages/GearPage'
+import { findPedal } from './pages/gear/pedals'
+import PedalPage from './pages/gear/PedalPage'
 import HomePage from './pages/HomePage'
 import HostsPage from './pages/HostsPage'
 import MacSetupPage from './pages/MacSetupPage'
@@ -29,7 +31,10 @@ function App() {
   const recipe = recipes.find((entry) => entry.href === hash)
   if (recipe) return <recipe.page />
 
-  if (hash === '#gear') return <GearPage />
+  if (hash.startsWith('#gear')) {
+    const route = findPedal(hash)
+    return route ? <PedalPage {...route} /> : <GearPage />
+  }
   // #yt-dlp and #trim-convert were separate pages before
   if (hash === '#yt-dlp-ffmpeg' || hash === '#yt-dlp') return <YtDlpFfmpegPage section="yt-dlp" />
   if (hash === '#yt-dlp-ffmpeg/ffmpeg' || hash === '#trim-convert') return <YtDlpFfmpegPage section="ffmpeg" />
