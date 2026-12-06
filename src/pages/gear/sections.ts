@@ -3,14 +3,14 @@
 // at #gear/<pedal id>/the-basics.
 export type Section = { id: string, title: string, text: string }
 
-const files = import.meta.glob<string>('./*/*.md', { query: '?raw', import: 'default', eager: true })
+const texts = import.meta.glob<string>('./*/*.md', { query: '?raw', import: 'default', eager: true })
 
 const byPedal = new Map<string, Section[]>()
-for (const path of Object.keys(files).sort()) {
+for (const path of Object.keys(texts).sort()) {
   const [, pedalId, fileName] = path.match(/^\.\/([^/]+)\/\d+_(.+)\.md$/) ?? []
   if (!pedalId) continue
   const sections = byPedal.get(pedalId) ?? []
-  sections.push({ id: fileName, title: fileName.replaceAll('-', ' '), text: files[path] })
+  sections.push({ id: fileName, title: fileName.replaceAll('-', ' '), text: texts[path] })
   byPedal.set(pedalId, sections)
 }
 

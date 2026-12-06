@@ -1,7 +1,8 @@
+import { filesOf } from './files'
 import { sectionsOf, type Section } from './sections'
 
 // The basic data about each pedal, shown in the gear table, which keeps this order and numbers
-// the pedals by it. The pedal's manual goes in its folder, gear/<id>/, see sections.ts.
+// the pedals by it. The pedal's manual goes in its folder, gear/<id>/, see sections.ts and files.ts.
 export type Pedal = {
   id: string
   name: string
@@ -39,5 +40,5 @@ export function findPedal(hash: string) {
   const pedal = pedals.find((entry) => entry.id === pedalId)
   if (!pedal) return undefined
   const sections = sectionsOf(pedal.id)
-  return { pedal, sections, section: sections.find((entry) => entry.id === sectionId) ?? sections[0] }
+  return { pedal, sections, section: sections.find((entry) => entry.id === sectionId) ?? sections[0], files: filesOf(pedal.id) }
 }
