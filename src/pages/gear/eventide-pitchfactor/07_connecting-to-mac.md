@@ -1,0 +1,1 @@
+To access/exit the global settings (also called System Mode), press and hold the Encoder button and the Right footswitch simultaneously. The Left and Right LEDs will be lit to indicate the System Mode.

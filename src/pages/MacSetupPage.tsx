@@ -57,6 +57,13 @@ function SetupCode({ command, multiline = false }: { command: string, multiline?
   return <div className={`setup-command${multiline ? ' multiline-command' : ''}`}><code>{command}</code><CopyCommand command={command} /></div>
 }
 
+// Back to the top, and back to the plain #mac-setup address, so that the section link last
+// followed works again (following the same link twice changes nothing, so it wouldn't scroll).
+function backToTop() {
+  window.history.replaceState(null, '', '#mac-setup')
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 function MacSetupPage() {
   useEffect(() => {
     const scrollToSection = () => {
@@ -292,6 +299,8 @@ function MacSetupPage() {
           <SetupCode command="deactivate" />
         </article>
       </section>
+
+      <button type="button" className="back-to-top" onClick={backToTop}>back to top ↑</button>
     </Page>
   )
 }

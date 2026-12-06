@@ -1,8 +1,7 @@
 import { sectionsOf, type Section } from './sections'
 
-// The basic data about each pedal, shown in the gear table. Everything more specific (the
-// pedal's manual sections) goes in the pedal's folder, gear/<id>/, see sections.ts. The table keeps this
-// order and numbers the pedals by it.
+// The basic data about each pedal, shown in the gear table, which keeps this order and numbers
+// the pedals by it. The pedal's manual goes in its folder, gear/<id>/, see sections.ts.
 export type Pedal = {
   id: string
   name: string
