@@ -1,12 +1,8 @@
 ## THE BASICS
 
-
-
 ### MODES OF OPERATION
 
 Eventide PitchFactor has two modes of operation: Play Mode and Bank Mode. To switch between them, press and hold the Right footswitch for 2 seconds. Footswtiches have different functions in each mode.
-
-
 
 ### BANKS AND PRESETS
 
@@ -25,24 +21,3 @@ When in Bank Mode, step on the Right footswitch to scroll up to the next bank. W
 The Encoder knob can scroll through banks up and down, but only immediately after pressing the Right footswitch. An auxilary switch can also be programmed to bank down.
 
 In the System Mode, banks can also be deactivated to decrease the total number of active banks.
-
-
-
-### SAVING A PRESET
-
-#### To save to a current location
-
-1. Hold the Encoder knob
-2. Display shows the current bank and preset numbers
-3. Hold the Encoder knob again. The display shows SAVED
-
-#### To save to a new location
-
-1. Hold the Encoder knob
-2. Display shows the current bank and preset numbers
-3. Turn the Encoder knob to select bank and preset locations
-4. Hold the Encoder knob again. The display shows SAVED
-
-#### To cancel save
-
-To cancel an in-progress save, push the Encoder knob or step on any footswitch. The display shows NO SAVE.
