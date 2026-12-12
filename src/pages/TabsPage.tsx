@@ -1,6 +1,7 @@
 import Chooser from '../components/Chooser'
 import { useFilter } from '../components/useFilter'
 import Page from '../components/Page'
+import { twoDigits } from '../components/twoDigits'
 import { collectionHref, collections, songHref, type Collection } from './tabs/collections'
 import type { Song } from './tabs/song'
 
@@ -9,8 +10,6 @@ const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
 
 const byArtistThenTitle = (a: Song, b: Song) =>
   sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title)
-
-const twoDigits = (count: number) => String(count).padStart(2, '0')
 
 // One collection's table. TabsPage remounts it (key) when the collection changes, so each
 // collection reads its own remembered filters.

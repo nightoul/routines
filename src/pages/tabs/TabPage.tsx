@@ -15,7 +15,7 @@ function songDetails({ tuning, capo, bpm }: Song, guitar: boolean) {
 function TabPage({ collection, song }: { collection: Collection, song: Song }) {
   return (
     <Page className="tab-page" mainClassName="tab-content" footer={`tabs & sheets / ${song.artist} / ${song.title}`}>
-      <a className="recipe-back" href={collectionHref(collection)}>{collection.name}</a>
+      <a className="back-link" href={collectionHref(collection)}>{collection.name}</a>
       <p className="tab-artist">{song.artist}</p>
       <div className="tab-heading">
         {/* title on the left, tuning and capo in the middle, key on the right */}

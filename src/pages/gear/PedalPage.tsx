@@ -11,7 +11,7 @@ type PedalPageProps = { pedal: Pedal, sections: Section[], section?: Section, fi
 function PedalPage({ pedal, sections, section, files }: PedalPageProps) {
   return (
     <Page className="tab-page" mainClassName="tab-content pedal-content" footer={`gear / ${pedal.name}${section ? ` / ${section.title}` : ''}`}>
-      <a className="recipe-back" href="#gear">gear</a>
+      <a className="back-link" href="#gear">gear</a>
       <div className="pedal-manual">
         <aside className="pedal-side">
           {sections.length > 0 && (
@@ -28,7 +28,7 @@ function PedalPage({ pedal, sections, section, files }: PedalPageProps) {
             </section>
           )}
         </aside>
-        <article className="pedal-doc">
+        <article className="markdown-doc">
           {!section ? <p className="empty-note">no manual sections yet</p>
             : section.text.trim() ? <Markdown>{section.text}</Markdown>
             : <p className="empty-note">nothing here yet</p>}

@@ -14,19 +14,19 @@ const ffmpeg: Command[] = [
   { title: 'Convert', command: 'ffmpeg -i input.webm output.mp4' },
 ]
 
-// #yt-dlp-ffmpeg shows yt-dlp, #yt-dlp-ffmpeg/ffmpeg shows ffmpeg
+// #audio-video shows yt-dlp, #audio-video/ffmpeg shows ffmpeg
 const sections = [
-  { id: 'yt-dlp', href: '#yt-dlp-ffmpeg', commands: ytDlp },
-  { id: 'ffmpeg', href: '#yt-dlp-ffmpeg/ffmpeg', commands: ffmpeg },
+  { id: 'yt-dlp', href: '#audio-video', commands: ytDlp },
+  { id: 'ffmpeg', href: '#audio-video/ffmpeg', commands: ffmpeg },
 ] as const
 
-export type YtDlpFfmpegSection = (typeof sections)[number]['id']
+export type AudioVideoSection = (typeof sections)[number]['id']
 
-function YtDlpFfmpegPage({ section }: { section: YtDlpFfmpegSection }) {
+function AudioVideoPage({ section }: { section: AudioVideoSection }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]
 
   return (
-    <Page className="command-page yt-dlp-page" mainClassName="command-content" footer="yt-dlp & ffmpeg / 02">
+    <Page className="command-page audio-video-page" mainClassName="command-content" footer={`audio & video / ${current.id}`}>
       <nav className="page-switch" aria-label="Tools">
         {sections.map((entry) => (
           <a key={entry.id} href={entry.href} aria-current={entry === current ? 'page' : undefined}>{entry.id}</a>
@@ -45,4 +45,4 @@ function YtDlpFfmpegPage({ section }: { section: YtDlpFfmpegSection }) {
   )
 }
 
-export default YtDlpFfmpegPage
+export default AudioVideoPage

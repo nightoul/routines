@@ -8,8 +8,8 @@ import DynovaPage from './soups/DynovaPage'
 import MrkvovaPage from './soups/MrkvovaPage'
 import SpenatovaPage from './soups/SpenatovaPage'
 
-// Every recipe page lives in src/pages/recipes/<category>/<Name>Page.tsx.
-// Listing it here puts it on the recipes index and gives it its #recipes/<category>/<name> route.
+// Every recipe page lives in src/pages/food/recipes/<category>/<Name>Page.tsx.
+// Listing it here puts it on the food page's recipes and gives it its #food/recipes/<category>/<name> route.
 export type Recipe = {
   name: string
   href: string
@@ -28,7 +28,7 @@ export const categories: Category[] = [
     name: 'breakfast',
     className: 'breakfast',
     recipes: [
-      { name: 'vločky', href: '#recipes/breakfast/vlocky', page: VlockyPage },
+      { name: 'vločky', href: '#food/recipes/breakfast/vlocky', page: VlockyPage },
     ],
     comingSoon: 1,
   },
@@ -36,7 +36,7 @@ export const categories: Category[] = [
     name: 'lunch / dinner',
     className: 'lunch',
     recipes: [
-      { name: 'pečené hrozny', href: '#recipes/lunch/pecene-hrozny', page: PeceneHroznyPage },
+      { name: 'pečené hrozny', href: '#food/recipes/lunch/pecene-hrozny', page: PeceneHroznyPage },
     ],
     comingSoon: 3,
   },
@@ -44,7 +44,7 @@ export const categories: Category[] = [
     name: 'salads',
     className: 'salads',
     recipes: [
-      { name: 'cizrnový salát', href: '#recipes/salads/cizrnovy-salat', page: CizrnovySalatPage },
+      { name: 'cizrnový salát', href: '#food/recipes/salads/cizrnovy-salat', page: CizrnovySalatPage },
     ],
     comingSoon: 1,
   },
@@ -52,11 +52,11 @@ export const categories: Category[] = [
     name: 'soups',
     className: 'soups',
     recipes: [
-      { name: 'špenátová', href: '#recipes/soups/spenatova', page: SpenatovaPage },
-      { name: 'čočková', href: '#recipes/soups/cockova', page: CockovaPage },
-      { name: 'brokolicová', href: '#recipes/soups/brokolicova', page: BrokolicovaPage },
-      { name: 'dýňová', href: '#recipes/soups/dynova', page: DynovaPage },
-      { name: 'mrkvová', href: '#recipes/soups/mrkvova', page: MrkvovaPage },
+      { name: 'špenátová', href: '#food/recipes/soups/spenatova', page: SpenatovaPage },
+      { name: 'čočková', href: '#food/recipes/soups/cockova', page: CockovaPage },
+      { name: 'brokolicová', href: '#food/recipes/soups/brokolicova', page: BrokolicovaPage },
+      { name: 'dýňová', href: '#food/recipes/soups/dynova', page: DynovaPage },
+      { name: 'mrkvová', href: '#food/recipes/soups/mrkvova', page: MrkvovaPage },
     ],
     comingSoon: 0,
   },

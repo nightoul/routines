@@ -1,10 +1,10 @@
 import Chooser from '../components/Chooser'
 import { useFilter } from '../components/useFilter'
 import Page from '../components/Page'
+import { twoDigits } from '../components/twoDigits'
 import { pedalHref, pedals, type Pedal } from './gear/pedals'
 
 const yesNo = (value: boolean) => (value ? 'yes' : 'no')
-const twoDigits = (count: number) => String(count).padStart(2, '0')
 
 type Column = { id: string, label: string, value: (pedal: Pedal) => string | undefined, filter?: boolean }
 

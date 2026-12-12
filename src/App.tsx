@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import FoodPage from './pages/FoodPage'
 import GearPage from './pages/GearPage'
 import { findPedal } from './pages/gear/pedals'
 import PedalPage from './pages/gear/PedalPage'
@@ -7,13 +8,15 @@ import HomePage from './pages/HomePage'
 import HostsPage from './pages/HostsPage'
 import MacSetupPage from './pages/MacSetupPage'
 import QpdfPage from './pages/QpdfPage'
-import RecipesPage from './pages/RecipesPage'
-import { recipes } from './pages/recipes/recipes'
+import { findHerb } from './pages/food/herbs/herbs'
+import { findRead } from './pages/food/reads/reads'
+import ReadPage from './pages/food/reads/ReadPage'
+import { recipes } from './pages/food/recipes/recipes'
 import TabsPage from './pages/TabsPage'
 import { findTabsRoute } from './pages/tabs/collections'
 import TabPage from './pages/tabs/TabPage'
 import WhisperPage from './pages/WhisperPage'
-import YtDlpFfmpegPage from './pages/YtDlpFfmpegPage'
+import AudioVideoPage from './pages/AudioVideoPage'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -28,21 +31,26 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  const recipe = recipes.find((entry) => entry.href === hash)
+  // recipes used to be at #recipes/..., now #food/recipes/...
+  const recipe = recipes.find((entry) => entry.href === hash.replace(/^#recipes\//, '#food/recipes/'))
   if (recipe) return <recipe.page />
+  const read = findRead(hash)
+  if (read) return <ReadPage read={read} />
 
   if (hash.startsWith('#gear')) {
     const route = findPedal(hash)
     return route ? <PedalPage {...route} /> : <GearPage />
   }
-  // #yt-dlp and #trim-convert were separate pages before
-  if (hash === '#yt-dlp-ffmpeg' || hash === '#yt-dlp') return <YtDlpFfmpegPage section="yt-dlp" />
-  if (hash === '#yt-dlp-ffmpeg/ffmpeg' || hash === '#trim-convert') return <YtDlpFfmpegPage section="ffmpeg" />
+  // the old addresses from before the page was called audio & video still work
+  if (['#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <AudioVideoPage section="yt-dlp" />
+  if (['#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <AudioVideoPage section="ffmpeg" />
   if (hash === '#whisper') return <WhisperPage />
   if (hash === '#qpdf') return <QpdfPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
-  if (hash.startsWith('#recipes')) return <RecipesPage />
+  if (hash === '#food/reads') return <FoodPage section="reads" />
+  if (hash.startsWith('#food/herbs')) return <FoodPage section="herbs" herb={findHerb(hash)} />
+  if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
   if (hash.startsWith('#tabs')) {
     const { collection, song } = findTabsRoute(hash)
     return song ? <TabPage collection={collection} song={song} /> : <TabsPage collection={collection} />
