@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage'
 import HostsPage from './pages/HostsPage'
 import MacSetupPage from './pages/MacSetupPage'
 import QpdfPage from './pages/QpdfPage'
+import { findChapter } from './pages/food/herbs/chapters'
 import { findHerb } from './pages/food/herbs/herbs'
 import { findRead } from './pages/food/reads/reads'
 import ReadPage from './pages/food/reads/ReadPage'
@@ -49,7 +50,7 @@ function App() {
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
   if (hash === '#food/reads') return <FoodPage section="reads" />
-  if (hash.startsWith('#food/herbs')) return <FoodPage section="herbs" herb={findHerb(hash)} />
+  if (hash.startsWith('#food/herbs')) return <FoodPage section="herbs" herb={findHerb(hash)} chapter={findChapter(hash)} />
   if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
   if (hash.startsWith('#tabs')) {
     const { collection, song } = findTabsRoute(hash)

@@ -2,14 +2,12 @@
 //   info.md      the text; its first "# " line is the item's full name and decides its letter,
 //                and the line under it holds the English, Latin, Russian and Portuguese names
 //   images/      its pictures, shown in file name order
-//   credits.json optional, author and license for pictures that are not our own
+//   credits.json not shown; records where borrowed pictures came from and their licenses
 // It is shown at #food/herbs/<id>.
-export type Picture = { url: string, credit?: { author: string, license: string, source: string } }
-export type Herb = { id: string, name: string, letter: string, text: string, pictures: Picture[] }
+export type Herb = { id: string, name: string, letter: string, text: string, pictures: string[] }
 
 const texts = import.meta.glob<string>('./*/info.md', { query: '?raw', import: 'default', eager: true })
 const images = import.meta.glob<string>('./*/images/*.{jpg,jpeg,png,webp}', { query: '?url', import: 'default', eager: true })
-const credits = import.meta.glob<Record<string, Picture['credit']>>('./*/credits.json', { import: 'default', eager: true })
 
 // The Czech alphabet, where "ch" is a letter of its own, without the long vowels and without
 // the letters no herb or spice name starts with (ě, ň, q, ť)
@@ -23,12 +21,11 @@ function letterOf(name: string) {
   return lower.startsWith('ch') ? 'ch' : short[lower[0]] ?? lower[0]
 }
 
-function picturesOf(id: string): Picture[] {
-  const prefix = `./${id}/images/`
+function picturesOf(id: string): string[] {
   return Object.keys(images)
-    .filter((path) => path.startsWith(prefix))
+    .filter((path) => path.startsWith(`./${id}/images/`))
     .sort()
-    .map((path) => ({ url: images[path], credit: credits[`./${id}/credits.json`]?.[path.slice(prefix.length)] }))
+    .map((path) => images[path])
 }
 
 export const herbs: Herb[] = Object.entries(texts)

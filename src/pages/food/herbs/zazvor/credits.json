@@ -1,6 +1,5 @@
 {
-  "1-oddenek.jpg": { "author": "Rubel Das", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Ginger_Root_(Zingiber_officinale).jpg" },
-  "2-suseny.jpg": { "author": "Piyush Kothari", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Dry_Ginger_1.jpg" },
-  "3-kvet.jpg": { "author": "Steffen Bauer (saatpilot.de)", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Zingiber_officinale_(ginger),_close-up_of_cone-like_flower_heads_with_pale_yellow_and_red_flowers_among_leaves_(SaatPilot).jpg" },
-  "4-ilustrace.jpg": { "author": "F. E. Köhler, Medizinal-Pflanzen", "license": "public domain", "source": "https://commons.wikimedia.org/wiki/File:Koeh-146-no_text.jpg" }
+  "1-oddenek.jpg": {"author": "Rubel Das", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Ginger_Root_(Zingiber_officinale).jpg"},
+  "2-suseny.jpg": {"author": "Piyush Kothari", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Dry_Ginger_1.jpg"},
+  "3-kvet.jpg": {"author": "Steffen Bauer (saatpilot.de)", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Zingiber_officinale_(ginger),_close-up_of_cone-like_flower_heads_with_pale_yellow_and_red_flowers_among_leaves_(SaatPilot).jpg"}
 }

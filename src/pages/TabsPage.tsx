@@ -57,7 +57,7 @@ function TabsPage({ collection }: { collection: Collection }) {
   const artistCount = new Set(collection.songs.map((song) => song.artist)).size
 
   return (
-    <Page className="table-page" mainClassName="table-content" footer={`tabs & sheets / 07 · ${twoDigits(artistCount)} artists / ${twoDigits(collection.songs.length)} songs`}>
+    <Page className="table-page tabs-page" mainClassName="table-content" footer={`tabs & sheets / 07 · ${twoDigits(artistCount)} artists / ${twoDigits(collection.songs.length)} songs`}>
       <nav className="page-switch" aria-label="Tables">
         {collections.map((entry) => (
           <a key={entry.id} href={collectionHref(entry)} aria-current={entry === collection ? 'page' : undefined}>{entry.name}</a>

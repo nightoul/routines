@@ -1,6 +1,7 @@
 import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
 import Catalogue from './food/herbs/Catalogue'
+import { type Chapter } from './food/herbs/chapters'
 import { type Herb } from './food/herbs/herbs'
 import { readHref, reads } from './food/reads/reads'
 import { categories } from './food/recipes/recipes'
@@ -10,7 +11,7 @@ import { categories } from './food/recipes/recipes'
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
   { id: 'herbs', label: 'herbs & spices', href: '#food/herbs' },
-  { id: 'reads', label: 'reads', href: '#food/reads' },
+  { id: 'reads', label: 'more reads', href: '#food/reads' },
 ] as const
 
 type FoodSection = (typeof sections)[number]['id']
@@ -44,9 +45,10 @@ function Reads() {
   )
 }
 
-function FoodPage({ section, herb }: { section: FoodSection, herb?: Herb }) {
-  // the catalogue is longer than the screen, so it scrolls; the other two sections fit it
-  const className = section === 'herbs' ? 'food-page' : 'food-page compact-page'
+function FoodPage({ section, herb, chapter }: { section: FoodSection, herb?: Herb, chapter?: Chapter }) {
+  // herbs & spices has its own layout: its pages are kept short enough not to scroll, but on a
+  // small screen they still can, unlike the other two sections, which are fixed to its height
+  const className = section === 'herbs' ? 'food-page herbs-page' : 'food-page compact-page'
 
   return (
     <Page className={className} mainClassName="food-content" footer={`food / ${sections.find((entry) => entry.id === section)?.label}`}>
@@ -57,7 +59,7 @@ function FoodPage({ section, herb }: { section: FoodSection, herb?: Herb }) {
       </nav>
       {section === 'recipes' && <Recipes />}
       {section === 'reads' && <Reads />}
-      {section === 'herbs' && <Catalogue herb={herb} />}
+      {section === 'herbs' && <Catalogue herb={herb} chapter={chapter} />}
     </Page>
   )
 }
