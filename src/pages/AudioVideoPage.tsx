@@ -20,7 +20,7 @@ const sections = [
   { id: 'ffmpeg', href: '#audio-video/ffmpeg', commands: ffmpeg },
 ] as const
 
-export type AudioVideoSection = (typeof sections)[number]['id']
+type AudioVideoSection = (typeof sections)[number]['id']
 
 function AudioVideoPage({ section }: { section: AudioVideoSection }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]

@@ -2,14 +2,31 @@ import Chooser from '../components/Chooser'
 import { useFilter } from '../components/useFilter'
 import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
-import { collectionHref, collections, songHref, type Collection } from './tabs/collections'
-import type { Song } from './tabs/song'
+import { collectionHref, collections, songHref, type Collection } from './tabs&sheets/collections'
+import type { Song } from './tabs&sheets/song'
 
 // "The Notwist" is sorted as "Notwist"
 const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
 
 const byArtistThenTitle = (a: Song, b: Song) =>
   sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title)
+
+// A song's title: a link to its page. In a collection without pages it is plain text, followed
+// by one download button for each of the song's files.
+function SongTitle({ collection, song }: { collection: Collection, song: Song }) {
+  if (!collection.filesOnly) return <a href={songHref(collection, song)} title={song.title}>{song.title}</a>
+
+  const files = song.files ?? []
+  return (
+    <div className="song-files">
+      <span className={files.length === 0 ? 'song-without-files' : undefined} title={files.length === 0 ? 'no files yet' : song.title}>{song.title}</span>
+      {files.map((file) => {
+        const type = file.name.split('.').pop()
+        return <a key={file.name} className="song-download" href={file.url} download={file.name} title={`download ${file.name}`}>↓ .{type === 'mscz' ? 'ms' : type}</a>
+      })}
+    </div>
+  )
+}
 
 // One collection's table. TabsPage remounts it (key) when the collection changes, so each
 // collection reads its own remembered filters.
@@ -40,7 +57,7 @@ function SongTable({ collection }: { collection: Collection }) {
         <tbody>
           {shown.map((song) => (
             <tr key={song.id}>
-              <td><a href={songHref(collection, song)} title={song.title}>{song.title}</a></td>
+              <td><SongTitle collection={collection} song={song} /></td>
               <td>{song.artist}</td>
               <td>{song.album ?? '—'}</td>
               {collection.guitar && <td>{song.tuning ?? '—'}</td>}

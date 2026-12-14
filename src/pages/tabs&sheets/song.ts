@@ -11,5 +11,8 @@ export type Song = {
   key?: string
   capo?: number
   bpm?: number
-  page?: ComponentType // the tab, chords or sheet; without one the page shows just the details
+  page?: ComponentType // the tab or chords; without one the page shows just the details
+  files?: SongFile[] // in collections without pages, what can be downloaded
 }
+
+export type SongFile = { name: string, url: string }
