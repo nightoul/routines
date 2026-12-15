@@ -9,7 +9,9 @@ import type { Song } from './tabs&sheets/song'
 const sortName = (artist: string) => artist.replace(/^the\s+/i, '')
 
 const byArtistThenTitle = (a: Song, b: Song) =>
-  sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title)
+  sortName(a.artist).localeCompare(sortName(b.artist)) || a.title.localeCompare(b.title, undefined, { numeric: true })
+
+const extension = (name: string) => name.slice(name.lastIndexOf('.') + 1)
 
 // A song's title: a link to its page. In a collection without pages it is plain text, followed
 // by one download button for each of the song's files.
@@ -21,8 +23,10 @@ function SongTitle({ collection, song }: { collection: Collection, song: Song })
     <div className="song-files">
       <span className={files.length === 0 ? 'song-without-files' : undefined} title={files.length === 0 ? 'no files yet' : song.title}>{song.title}</span>
       {files.map((file) => {
-        const type = file.name.split('.').pop()
-        return <a key={file.name} className="song-download" href={file.url} download={file.name} title={`download ${file.name}`}>↓ .{type === 'mscz' ? 'ms' : type}</a>
+        // the type alone says which file it is, unless the song has two of that type
+        const type = extension(file.name)
+        const label = files.filter((other) => extension(other.name) === type).length > 1 ? file.name : `.${type === 'mscz' ? 'ms' : type}`
+        return <a key={file.name} className="song-download" href={file.url} download={file.name} title={`download ${file.name}`}>↓ {label}</a>
       })}
     </div>
   )

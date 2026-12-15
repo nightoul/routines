@@ -14,3 +14,11 @@ export function filesOf(id: string): SongFile[] {
     .map((path) => ({ name: path.slice(prefix.length), url: urls[path] }))
     .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name))
 }
+
+// the ids of an artist's folders that have at least one file
+export function foldersOf(artist: string): string[] {
+  const folders = Object.keys(urls)
+    .filter((path) => path.startsWith(`./${artist}/`))
+    .map((path) => path.slice(2, path.lastIndexOf('/')))
+  return [...new Set(folders)]
+}
