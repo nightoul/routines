@@ -32,7 +32,7 @@ const whisperInstallCommands = [
   'python -m pip install -U openai-whisper',
 ]
 const apps = [
-  'Ableton', 'Audacity', 'Brave', 'Claude', 'Doppler Transfer', 'Pages', 'PDFgear',
+  'Ableton', 'Audacity', 'Brave', 'Claude', 'Doppler Transfer', 'MuseScore (without MuseHub)', 'Pages', 'PDFgear',
   'QuickTime Player', 'TextEdit', 'Todoist', 'Typora', 'Visual Studio Code', 'VLC', 'Vuze',
   'WhatsApp',
 ]
