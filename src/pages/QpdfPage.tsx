@@ -14,7 +14,7 @@ const splitCommands = [
 
 function QpdfPage() {
   return (
-    <Page className="command-page compact-page" mainClassName="command-content" footer="qpdf / 04">
+    <Page className="command-page compact-page" mainClassName="command-content" footer="qpdf / 03">
       <div className="command-stack qpdf-stack">
         {splitCommands.map(({ label, command }) => (
           <article className="command-item" key={command}>

@@ -42,7 +42,7 @@ function GearPage() {
   const shown = pedals.filter((pedal) => filters.every((filter) => filter.keeps(pedal)))
 
   return (
-    <Page className="table-page" mainClassName="table-content" footer={`gear / 08 · ${twoDigits(pedals.length)} pedals`}>
+    <Page className="table-page" mainClassName="table-content" footer={`gear / 04 · ${twoDigits(pedals.length)} pedals`}>
       <div className="data-table-wrap">
         <table className="data-table gear-table">
           <thead>

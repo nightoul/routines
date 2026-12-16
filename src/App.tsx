@@ -14,9 +14,10 @@ import { findRead } from './pages/food/reads/reads'
 import ReadPage from './pages/food/reads/ReadPage'
 import { recipes } from './pages/food/recipes/recipes'
 import TabsPage from './pages/TabsPage'
-import { findTabsRoute } from './pages/tabs&sheets/collections'
-import TabPage from './pages/tabs&sheets/TabPage'
-import WhisperPage from './pages/WhisperPage'
+import { findTabsRoute } from './pages/tabs/collections'
+import TabPage from './pages/tabs/TabPage'
+import SheetsPage from './pages/SheetsPage'
+import { findSection } from './pages/sheets/songs'
 import AudioVideoPage from './pages/AudioVideoPage'
 
 function App() {
@@ -45,13 +46,16 @@ function App() {
   // the old addresses from before the page was called audio & video still work
   if (['#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <AudioVideoPage section="yt-dlp" />
   if (['#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <AudioVideoPage section="ffmpeg" />
-  if (hash === '#whisper') return <WhisperPage />
+  // whisper had a page of its own, at #whisper
+  if (['#audio-video/whisper', '#whisper'].includes(hash)) return <AudioVideoPage section="whisper" />
   if (hash === '#qpdf') return <QpdfPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <HostsPage />
   if (hash === '#food/reads') return <FoodPage section="reads" />
   if (hash.startsWith('#food/herbs')) return <FoodPage section="herbs" herb={findHerb(hash)} chapter={findChapter(hash)} />
   if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
+  // the artists' sheets used to be a table of the tabs page
+  if (hash.startsWith('#sheets') || hash === '#tabs/piano') return <SheetsPage section={findSection(hash)} />
   if (hash.startsWith('#tabs')) {
     const { collection, song } = findTabsRoute(hash)
     return song ? <TabPage collection={collection} song={song} /> : <TabsPage collection={collection} />

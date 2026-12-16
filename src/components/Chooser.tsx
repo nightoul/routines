@@ -1,5 +1,5 @@
 // Table filters: a dropdown with a plain-text "reset ×" shown only while something is chosen.
-// Used by the tabs & sheets and gear tables, with useFilter for the chosen value.
+// Used by the tabs, sheets and gear tables, with useFilter for the chosen value.
 
 type ChooserProps = { label: string, all: string, options: string[], value: string, onChoose: (value: string) => void }
 

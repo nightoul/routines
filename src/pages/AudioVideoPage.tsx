@@ -14,10 +14,17 @@ const ffmpeg: Command[] = [
   { title: 'Convert', command: 'ffmpeg -i input.webm output.mp4' },
 ]
 
-// #audio-video shows yt-dlp, #audio-video/ffmpeg shows ffmpeg
+const whisper = [
+  'source ~/whisper-env/bin/activate',
+  'whisper ~/Desktop/Untitled.mp3 --model large-v3 --output_dir ~/Desktop',
+  'deactivate',
+]
+
+// #audio-video shows yt-dlp, #audio-video/<id> the others
 const sections = [
   { id: 'yt-dlp', href: '#audio-video', commands: ytDlp },
   { id: 'ffmpeg', href: '#audio-video/ffmpeg', commands: ffmpeg },
+  { id: 'whisper', href: '#audio-video/whisper', commands: [] },
 ] as const
 
 type AudioVideoSection = (typeof sections)[number]['id']
@@ -26,7 +33,8 @@ function AudioVideoPage({ section }: { section: AudioVideoSection }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]
 
   return (
-    <Page className="command-page audio-video-page" mainClassName="command-content" footer={`audio & video / ${current.id}`}>
+    // the short whisper list fits one screen, so that page must not scroll
+    <Page className={`command-page audio-video-page${current.id === 'whisper' ? ' compact-page' : ''}`} mainClassName="command-content" footer={`audio & video / ${current.id}`}>
       <nav className="page-switch" aria-label="Tools">
         {sections.map((entry) => (
           <a key={entry.id} href={entry.href} aria-current={entry === current ? 'page' : undefined}>{entry.id}</a>
@@ -38,6 +46,12 @@ function AudioVideoPage({ section }: { section: AudioVideoSection }) {
           <article className="command-item" key={title}>
             <div className="command-heading"><h2>{title}</h2><CopyCommand command={command} /></div>
             <code className="terminal-command">{command}</code>
+          </article>
+        ))}
+        {current.id === 'whisper' && whisper.map((command) => (
+          <article className="whisper-command" key={command}>
+            <code className="terminal-command">{command}</code>
+            <CopyCommand command={command} />
           </article>
         ))}
       </div>

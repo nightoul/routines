@@ -1,8 +1,8 @@
-import type { Song } from '../song'
-import { filesOf, foldersOf } from './files'
+import type { Song } from '../tabs/song'
+import { filesOf, foldersIn } from './files'
 
-// The piano sheets table (#tabs/piano), separate from the others: a song can be in all of them.
-// A song's sheets are the files in ./<artist>/<song>/, see files.ts.
+// The sheets page (#sheets). Its first section lists songs by artist: an entry here, and its files
+// in artists/<artist>/<song>/, see files.ts.
 const songs: Song[] = [
   { id: 'amanda-palmer/on-an-unknown-beach', title: 'On an Unknown Beach', artist: 'Amanda Palmer', album: 'Amanda Palmer Goes Down Under' },
   { id: 'decoder-ring/sommersault', title: 'Sommersault', artist: 'Decoder Ring', album: 'Somersault' },
@@ -26,8 +26,26 @@ const songs: Song[] = [
   { id: 'thom-yorke/ingenue', title: 'Ingenue', artist: 'Thom Yorke', album: 'Amok' },
 ]
 
-// Pieces that are not identified need no entry above: each folder in other/ with a file in it is
-// listed by itself, under the name of its (first) file.
-const other: Song[] = foldersOf('other').map((id) => ({ id, title: filesOf(id)[0].name.replace(/\.[^.]+$/, ''), artist: 'Other' }))
+// Keys of the pieces that have no entry above, by folder: 'classical/<piece>': 'D minor'
+const keys: Record<string, string> = {}
 
-export const pianoSongs: Song[] = [...songs, ...other].map((song) => ({ ...song, files: filesOf(song.id) }))
+// The other sections need no entries: each folder in them with a file in it is listed by itself,
+// under the name of its (first) file.
+const fromFolders = (section: string): Song[] => foldersIn(section).map((id) => {
+  const files = filesOf(id)
+  return { id, title: files[0].name.replace(/\.[^.]+$/, ''), artist: '', key: keys[id], files }
+})
+
+export type Section = { id: string, songs: Song[], byArtist?: boolean, byKey?: boolean }
+
+export const sections: Section[] = [
+  { id: 'artists', songs: songs.map((song) => ({ ...song, files: filesOf(`artists/${song.id}`) })), byArtist: true, byKey: true },
+  { id: 'classical', songs: fromFolders('classical'), byKey: true },
+  { id: 'lidovky', songs: fromFolders('lidovky'), byKey: true },
+  { id: 'etudy', songs: fromFolders('etudy') },
+  { id: 'other', songs: fromFolders('other') },
+]
+
+// #sheets shows the first section, as does anything unknown
+export const sectionHref = (section: Section) => section === sections[0] ? '#sheets' : `#sheets/${section.id}`
+export const findSection = (hash: string) => sections.find((section) => sectionHref(section) === hash) ?? sections[0]
