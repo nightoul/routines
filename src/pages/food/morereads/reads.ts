@@ -1,4 +1,4 @@
-// Each read (an article about some food topic) is one markdown file here, food/reads/<id>.md,
+// Each read (an article about some food topic) is one markdown file here, food/morereads/<id>.md,
 // shown at #food/reads/<id>. Its first "# " line is its title, so priprava-masa.md starting
 // with "# příprava masa" is listed as "příprava masa". The topics have no order or system, so
 // the reads are listed alphabetically.

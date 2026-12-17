@@ -1,1 +1,0 @@
-# bylinky a čaje: nemoc

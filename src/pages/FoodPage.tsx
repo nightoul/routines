@@ -1,20 +1,17 @@
 import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
-import Catalogue from './food/herbs/Catalogue'
-import { type Chapter } from './food/herbs/chapters'
-import { type Herb } from './food/herbs/herbs'
-import { readHref, reads } from './food/reads/reads'
+import Catalogue from './food/Catalogue'
+import { catalogueHref, catalogues, type CatalogueRoute } from './food/catalogues'
+import { readHref, reads } from './food/morereads/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/herbs the catalogue of herbs and spices,
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, herbs & spices),
 // #food/reads the reads (articles about food topics)
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
-  { id: 'herbs', label: 'herbs & spices', href: '#food/herbs' },
+  ...catalogues.map((catalogue) => ({ id: catalogue.id, label: catalogue.label, href: catalogueHref(catalogue) })),
   { id: 'reads', label: 'more reads', href: '#food/reads' },
-] as const
-
-type FoodSection = (typeof sections)[number]['id']
+]
 
 function Recipes() {
   return (
@@ -45,21 +42,23 @@ function Reads() {
   )
 }
 
-function FoodPage({ section, herb, chapter }: { section: FoodSection, herb?: Herb, chapter?: Chapter }) {
-  // herbs & spices has its own layout: its pages are kept short enough not to scroll, but on a
-  // small screen they still can, unlike the other two sections, which are fixed to its height
-  const className = section === 'herbs' ? 'food-page herbs-page' : 'food-page compact-page'
+// a catalogue comes with its route; otherwise it's the recipes or the reads
+function FoodPage({ section, route }: { section?: 'recipes' | 'reads', route?: CatalogueRoute }) {
+  const current = route?.catalogue.id ?? section
+  // the catalogues have their own layout: their pages are kept short enough not to scroll, but on
+  // a small screen they still can, unlike the other two sections, which are fixed to its height
+  const className = route ? 'food-page catalogue-page' : 'food-page compact-page'
 
   return (
-    <Page className={className} mainClassName="food-content" footer={`food / ${sections.find((entry) => entry.id === section)?.label}`}>
+    <Page className={className} mainClassName="food-content" footer={`food / ${sections.find((entry) => entry.id === current)?.label}`}>
       <nav className="page-switch" aria-label="Food">
         {sections.map((entry) => (
-          <a key={entry.id} href={entry.href} aria-current={entry.id === section ? 'page' : undefined}>{entry.label}</a>
+          <a key={entry.id} href={entry.href} aria-current={entry.id === current ? 'page' : undefined}>{entry.label}</a>
         ))}
       </nav>
       {section === 'recipes' && <Recipes />}
       {section === 'reads' && <Reads />}
-      {section === 'herbs' && <Catalogue herb={herb} chapter={chapter} />}
+      {route && <Catalogue catalogue={route.catalogue} item={route.item} chapter={route.chapter} />}
     </Page>
   )
 }

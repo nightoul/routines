@@ -5,13 +5,12 @@ import GearPage from './pages/GearPage'
 import { findPedal } from './pages/gear/pedals'
 import PedalPage from './pages/gear/PedalPage'
 import HomePage from './pages/HomePage'
-import HostsPage from './pages/HostsPage'
+import EtcHostsPage from './pages/EtcHostsPage'
 import MacSetupPage from './pages/MacSetupPage'
 import QpdfPage from './pages/QpdfPage'
-import { findChapter } from './pages/food/herbs/chapters'
-import { findHerb } from './pages/food/herbs/herbs'
-import { findRead } from './pages/food/reads/reads'
-import ReadPage from './pages/food/reads/ReadPage'
+import { findCatalogueRoute } from './pages/food/catalogues'
+import { findRead } from './pages/food/morereads/reads'
+import ReadPage from './pages/food/morereads/ReadPage'
 import { recipes } from './pages/food/recipes/recipes'
 import TabsPage from './pages/TabsPage'
 import { findTabsRoute } from './pages/tabs/collections'
@@ -50,9 +49,10 @@ function App() {
   if (['#audio-video/whisper', '#whisper'].includes(hash)) return <AudioVideoPage section="whisper" />
   if (hash === '#qpdf') return <QpdfPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
-  if (hash === '#etc-hosts') return <HostsPage />
+  if (hash === '#etc-hosts') return <EtcHostsPage />
   if (hash === '#food/reads') return <FoodPage section="reads" />
-  if (hash.startsWith('#food/herbs')) return <FoodPage section="herbs" herb={findHerb(hash)} chapter={findChapter(hash)} />
+  const catalogue = findCatalogueRoute(hash)
+  if (catalogue) return <FoodPage route={catalogue} />
   if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
   // the artists' sheets used to be a table of the tabs page
   if (hash.startsWith('#sheets') || hash === '#tabs/piano') return <SheetsPage section={findSection(hash)} />
