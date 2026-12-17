@@ -33,8 +33,8 @@ function AudioVideoPage({ section }: { section: AudioVideoSection }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]
 
   return (
-    // the short whisper list fits one screen, so that page must not scroll
-    <Page className={`command-page audio-video-page${current.id === 'whisper' ? ' compact-page' : ''}`} mainClassName="command-content" footer={`audio & video / ${current.id}`}>
+    // its pages are kept short enough not to scroll
+    <Page className="command-page compact-page audio-video-page" mainClassName="command-content" footer={`audio & video / ${current.id}`}>
       <nav className="page-switch" aria-label="Tools">
         {sections.map((entry) => (
           <a key={entry.id} href={entry.href} aria-current={entry === current ? 'page' : undefined}>{entry.id}</a>
