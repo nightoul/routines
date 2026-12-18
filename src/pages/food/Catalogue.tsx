@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import { alphabet, chapterHref, itemHref, type Catalogue as CatalogueData, type Chapter, type Item } from './catalogues'
 
@@ -75,17 +75,37 @@ function Entry({ catalogue, item }: { catalogue: CatalogueData, item?: Item }) {
   )
 }
 
+// A chapter that is taller than the room it has flows into columns side by side, so that the
+// page never has to scroll. The class is set on the element itself, since it depends on the size.
+function ChapterText({ chapter }: { chapter: Chapter }) {
+  const ref = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const fit = () => {
+      element.classList.remove('in-columns')
+      if (element.scrollHeight > element.clientHeight) element.classList.add('in-columns')
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [chapter])
+
+  return (
+    <article ref={ref} className="markdown-doc catalogue-chapter" lang="cs" aria-label={chapter.title}>
+      {chapter.text ? <Markdown>{chapter.text}</Markdown> : <p className="empty-note">nothing here yet</p>}
+    </article>
+  )
+}
+
 // the chapter in the address takes the place of the item under the two strips
 function Catalogue({ catalogue, item, chapter }: { catalogue: CatalogueData, item?: Item, chapter?: Chapter }) {
   return (
     <>
       <Chapters catalogue={catalogue} current={chapter} />
       <Alphabet catalogue={catalogue} current={chapter ? undefined : item?.letter} />
-      {chapter ? (
-        <article className="markdown-doc catalogue-chapter" aria-label={chapter.title}>
-          {chapter.text ? <Markdown>{chapter.text}</Markdown> : <p className="empty-note">nothing here yet</p>}
-        </article>
-      ) : <Entry catalogue={catalogue} item={item} />}
+      {chapter ? <ChapterText chapter={chapter} /> : <Entry catalogue={catalogue} item={item} />}
     </>
   )
 }

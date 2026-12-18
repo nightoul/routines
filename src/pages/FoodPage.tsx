@@ -37,7 +37,7 @@ function Reads() {
   if (reads.length === 0) return <p className="empty-note">nothing here yet</p>
   return (
     <ul className="reads-list">
-      {reads.map((read) => <li key={read.id}><a href={readHref(read)}>{read.title}<span>↗</span></a></li>)}
+      {reads.map((read) => <li key={read.id}><a href={readHref(read)}>{read.title}<span>{read.long && <i title="long text, shown in parts">↔</i>}↗</span></a></li>)}
     </ul>
   )
 }
