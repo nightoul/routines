@@ -6,7 +6,7 @@
 // parts, with arrows between them, so that the page never has to scroll. The parts are whole
 // paragraphs, packed together up to PART_WORDS words each. A line with just --- in the text
 // decides the parts by hand instead.
-export const LONG_READ_WORDS = 350
+const LONG_READ_WORDS = 350
 const PART_WORDS = 200
 
 const countWords = (text: string) => text.split(/\s+/).filter(Boolean).length
