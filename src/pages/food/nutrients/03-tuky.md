@@ -1,4 +1,4 @@
-# tuky (lipids)
+# tuky (fats)
 
 Ze všech tří makroživin mají tuky největší energetickou hodnotu a v našem těle slouží jako dlouhodobý zdroj energie. Dále chrání orgány a mají významnou účast na vstřebávání vitaminů rozpustných v tucích (A, D, E, K). Rozlišujeme nasycené a nenasycené tuky (saturated and unsaturated fats). Nasycené tuky jsou ty živočišné (pork, beef, vejce, mléko, sýry), ale i některé rostlinné (kokosový olej, palmový olej). V pokojové těplotě bývají tuhé. Nenasycené tuky se dále dělí na mononenasycené, polynenasycené a trans-tuky. Mononenasycené jsou v rostlinných olejích (olivový, arašídový), ořechách, semínkách a avokádu. Polynenasycené obsahují omega mastné kyseliny (fatty acids) a jsou obsaženy v rybách (losos, tuňák), ve vlašských ořechách a ve lněných semínkách. Trans-tuky (trans fats) vznikají hlavně průmyslovým ztužováním rostlinných olejů. Najdeme je v některých margarínech, smažených jídlech a trvanlivém pečivu.
 

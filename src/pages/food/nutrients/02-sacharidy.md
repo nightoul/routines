@@ -1,13 +1,24 @@
 # sacharidy (carbs)
 
-Většina sacharidů (s výjimkou laktózy která je živočišného původu) pochází z rostlin a plodů. Sacharidy lze rozdělit na jednoduché (kterým pak lze říkat cukry) a komplexní. Jednoduché jsou obsaženy v ovoci, medu, cukrové řepě, cukrové třtině, mléce. Tyto cukry způsobují rychlý nárůst hladiny cukru v krvi a dodávají rychlou energii. Naprostá většina ovoce obsahuje fruktózu (ovocný cukr) s výjimkou hroznů, které obsahují glukózu (hroznový cukr). Glukóza a fruktóza jsou monosacharidy. Posledním monosacharidem je galaktóza, které je součástí laktózy neboli mléčného cukru. Ten už patří mezi disacharidy spolu s maltózou (sladový cukr) a sacharózou (tzv. stolní cukr, buď řepný z cukrové řepy (sugar beets) nebo třtinový z cukrové třtiny (sugar cane); chemicky jde o kombinaci fruktózy a glukózy).
+Sacharidy jsou jednou ze tří základních makroživin a představují důležitý zdroj energie. Většina sacharidů v lidské stravě pochází z rostlinných zdrojů. Výjimkou je například laktóza, která se přirozeně nachází v mléce savců. Sacharidy rozdělujeme na jednoduché a komplexní.
 
-Pro vyjádření koncentrace cukru v krvi se používá termín glykemie; hypoglykemie pro pokles hladiny cukru a hyperglykemie pro zvýšenou hladinu cukru. Vysoký obsah cukru v krvi vede k cukrovce. Dalším termínem je glykemický index (GI). Udává rychlost vstřebávání cukrů do krve. Podle toho lze potraviny rozdělit na ty s nízkým, středním anebo vysokým glykemickým indexem.
+### jednoduché sacharidy
 
-Komplexní sacharidy (polysacharidy) jsou větší. Ze všech komplexních sacharidů se postupně stane glukóza, ale než se velké molekuly polysacharidů zkrátí, trvá to několik hodin. Komplexní sacharidy tedy dodávají energii postupně, proto se označují jako pomalé sacharidy. V těle nedojde k tak velkým výkyvům hladiny cukru v krvi a nedostaví se tak brzy hlad. Komplexní sacharidy jsou obsaženy v zelenině, obilovinách (neboli cereáliích), rýži, bramborech, luštěninách. Tyto potraviny nemají příliš sladkou chuť, přestože jsou sacharidů plné.
+Jednoduché sacharidy neboli cukry se dělí na monosacharidy a disacharidy. Monosacharidy jsou nejjednodušší sacharidy. Patří mezi ně glukóza (hroznový cukr, základní zdroj energie pro buňky), fruktóza (ovocný cukr, především v ovoci a medu) a galaktóza (součást mléčného cukru). Ovoce běžně obsahuje kombinaci glukózy, fruktózy a často také sacharózy.
+
+Disacharidy vznikají spojením dvou monosacharidů. Patří mezi ně sacharóza, laktóza a maltóza. Sacharóza je běžný stolní cukr, který se získává z cukrové řepy (sugar beets) nebo cukrové třtiny (sugar cane). Je tvořena glukózou a fruktózou. Laktóza je mléčný cukr, tvořený glukózou a galaktózou. Maltóza je sladový cukr, tvořený dvěma molekulami glukózy.
+
+Jednoduché cukry se tráví a vstřebávají poměrně rychle, ale jejich vliv na hladinu glukózy v krvi závisí také na konkrétním cukru a potravině, ve které se nachází. Pro vyjádření koncentrace cukru v krvi se používá termín glykemie; hypoglykemie pro pokles hladiny cukru a hyperglykemie pro zvýšenou hladinu cukru. Dalším termínem je glykemický index (GI). Udává rychlost vstřebávání cukrů do krve. Podle toho lze potraviny rozdělit na ty s nízkým, středním anebo vysokým glykemickým indexem.
 
 ---
 
-Zvláštními druhy polysacharidů jsou škrob (starch) a vláknina (fiber). Škrob je bílý prášek bez chuti a vůně, nerozpustný ve studené vodě. Je to konečný produkt fotosyntézy rostlin. Na rozdíl od vlákniny je stravitelný. Je zdrojem energie a plní zásobní funkci. Bohaté na škrob jsou brambory, obiloviny (např. chleba, těstoviny), rýže, luštěniny ale i banány.
+### komplexní sacharidy
 
-Vláknina je nestravitelná část rostlinných potravin. Nemá výživovou hodnotu, ale pozitivně ovlivňuje peristaltiku (pozvolný rytmický pohyb stěn sloužící k posunování obsahu) střev a vlastní vstřebávání látek. Dělí se na rozpustnou a nerozpustnou. Rozpustná vláknina má schopnost absorbovat vodu, bobtnat a v trávicím traktu fermentuje, proto může být zdrojem energie. Reguluje trávení tuků a jiných sacharidů, váže na sebe vodu a tím nabývá na objemu. To vede k pocitu nasycení. Z větší části je živinou pro mikrobiální flóru v trávicím traktu, působí tedy jako tzv. prebiotikum. Nerozpustná vláknina (sem patří např celulóza) v trávicím traktu nefermentuje, není zdrojem energie. Zvětšuje objem obsahu ve střevech a zkracuje dobu, po kterou tam zůstává potrava. Zejména příznivě se uplatní v tlustém střevě, kde se díky zvětšení objemu stolice naředí odpadní látky, které vznikly při trávení. Ty pak snadněji opouštějí trávicí trakt, který je tak po kratší dobu vystaven styku s potenciálně nebezpečnými látkami. Zdrojem vlákniny jsou luštěniny, zelenina a ovoce, celozrnné obiloviny, brambory, ořechy, semena. Zvlášť bohaté zdroje jsou bobulovité ovoce a lněná semínka. Maso, vejce a mléčné výrobky žádnou vlákninu neobsahují. Doporučené denní množství vlákniny je cca 30 g, přičemž hrubá vláknina (nerozpustná) by měla nad jemnou (rozpustnou) převažovat v poměru 2:1.
+Komplexní sacharidy se často označují jako pomalé sacharidy, protože než se z nich stane glukóza, trvá to několik hodin. Dodávají tedy tělu energii postupně a nedojde k tak velkým výkyvům hladiny cukru v krvi a nedostaví se tak brzy hlad (ne vždy to platí, například bílý chléb obsahuje převážně komplexní sacharidy, ale může mít vysoký glykemický index). Komplexní sacharidy jsou obsaženy v zelenině, obilovinách, rýži, bramborech, luštěninách. Tyto potraviny nemají příliš sladkou chuť, přestože jsou sacharidů plné.
+
+### škrob a vláknina
+
+Škrob (starch) a vláknina (fiber) jsou dvě hlavní skupiny komplexních sacharidů z hlediska výživy. Škrob je hlavní zásobní forma sacharidů u rostlin. Je to bílý prášek bez výrazné chuti a vůně. Není rozpustný ve studené vodě a při zahřívání ve vodě bobtná a vytváří hustou směs. Nachází se například v obilovinách, rýži, bramborách a luštěninách.
+
+
+

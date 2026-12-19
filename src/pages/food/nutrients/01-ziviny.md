@@ -1,17 +1,25 @@
 # živiny
 
-Základní živiny (nutrients) jsou cukry, tuky, bílkoviny. Kromě těchto makroživin jsou důležité také mikroživiny, tedy vitaminy, minerály. Úplně samostatně stojí voda. Potraviny běžně obsahují všechny tři makroživiny v nějakém poměru.
+Základní živiny (nutrients) rozdělujeme na makroživiny (sacharidy, tuky, bílkoviny) a mikroživiny (vitaminy a minerály). Makroživiny potřebujeme přijímat ve větším množství. Poskytují organismu energii a zároveň plní důležité stavební a funkční úlohy. Mikroživiny potřebujeme v mnohem menším množství, ale jsou nezbytné pro správné fungování organismu. Voda je nezbytná pro průběh chemických reakcí, transport látek a regulaci tělesné teploty.
 
-Cukry poskytují energii. Tuky ukládají energii, zajišťují chuť atd. Bílkoviny se podílejí na tvorbě svalové a pojivové tkáně, enzymů, nových buněk atd.
+Sacharidy představují důležitý a snadno dostupný zdroj energie. Některé sacharidy, například vláknina, mají také důležitou úlohu v trávicím systému. Tuky jsou koncentrovaným zdrojem energie a její zásobní formou. Jsou součástí buněčných membrán, podílejí se na tvorbě některých hormonů a umožňují vstřebávání vitaminů rozpustných v tucích. Bílkoviny mají především stavební a funkční úlohu. Podílejí se na tvorbě a obnově svalové a pojivové tkáně, enzymů, některých hormonů a dalších důležitých struktur organismu. Mohou také sloužit jako zdroj energie.
 
-Metabolismus je soubor chemických reakcí v organismech, které udržují jejich život. Metabolismus lze rozdělit na energetický metabolismus a látkový metabolismus. Energetický metabolismus je přeměna energie z potravin na energii pro buněčné procesy v těle. Látkový metabolismus je přeměna potravin na stavební kameny bílkovin, lipidů, sacharidů, nukleových kyselin. Do metabolismu spadá i odstranění metabolických odpadů z organismu. Část metabolismu, kdy ze složitějších látek (polysacharidy, tuky, bílkoviny, nukleové kyseliny) vznikají látky jednodušší (monosacharidy, mastné kyseliny, aminokyseliny, nukleotidy), se nazývá katabolismus. Opak je anabolismus, kdy dochází k tvorbě stavebních látek (bílkoviny) a zásobních látek (tuky - glykogeny a triglyceridy), k růstu a rozmnožování buněk, tvorbě a obnově tkání a k vytváření energetických rezerv.
+Jednotlivé potraviny obsahují různé kombinace makroživin. Jejich vzájemný poměr se výrazně liší podle druhu potraviny.
+
+### energetická hodnota živin
+
+Energetická hodnota udává množství energie, které organismus získá z potraviny. Nejčastěji se vyjadřuje v kilokaloriích (kcal) nebo kilojoulech (kJ). 1 g sacharidů = 4 kcal (17 kJ), 1 g bílkovin = 4 kcal (17 kJ), 1 g tuků = 9 kcal (37 kJ). Tuky tedy obsahují více než dvojnásobek energie na gram oproti sacharidům a bílkovinám.
 
 ---
 
+### esenciální živiny
+
+Některé látky jsou pro organismus nezbytné, ale tělo si je nedokáže samo vytvořit, případně je nedokáže vytvořit v dostatečném množství. Musíme je proto přijímat potravou. Nazýváme je esenciální živiny (essential nutrients). Patří mezi ně: esenciální aminokyseliny (z bílkovin), esenciální mastné kyseliny (z tuků), vitaminy, minerální látky, voda. Sacharidy jako celek nejsou považovány za esenciální živinu, protože si organismus dokáže potřebnou glukózu vytvořit z jiných látek.
+
 ### zdroje živin v potravinách
 
-Pro člověka jsou důležité hlavně bílkoviny a tuky. Cukry si tělo umí vyrobit. Bílkoviny obsahují tyto potraviny: maso, ryby a mořské plody, vejce, mléko a mléčné výrobky, luštěniny, ořechy a semena. Tuky jsou obsaženy ve všech těchto potravinách kromě luštěnin. Tuky obsahují ještě avokádo a olivy. Pokud jde o sacharidy, typickým zdrojem jsou obiloviny a ovoce. Také v kořenové zelenině jsou sacharidy (škrob).
+Zdrojem bílkovin jsou maso, ryby a mořské plody, vejce, mléko a mléčné výrobky, luštěniny, sója, tofu, ořechy a semena. Tuky najdeme v rostlinných olejích, ořechách, semenech, tučných rybách. Sacharidy obsahují obiloviny, rýže, brambory, ovoce, luštěniny, zelenina.
 
-Zelenina poskytuje člověku v malém množství základní živiny – bílkoviny, tuky a cukry, ale ve velkém množství vitaminy, minerály a vlákninu. Energetická hodnota zeleniny je nízká. Špenát a brokolice mají poměrně vysoký obsah bílkovin v porovnání s jinými druhy zeleniny, ale jinak je obsah bílkovin nízký. Pokud jde o tuky, avokádo obsahuje zdravé mononenasycené nebo polynenasycené tuky, ale jinak má zelenina i nízký obsah tuku.
+### metabolismus
 
-Zelenina obsahuje důležité vitaminy, především vitamin C a provitamin A – β-karoten – zelenina a ovoce jsou jejich nejbohatším zdrojem, zejména špenát, karotka, rajče, paprika. Některé druhy zeleniny obsahují také vitaminy skupiny B, především kyselinu listovou – nejvíce se nachází ve tmavě zelených listových zeleninách – ve špenátu, listovém salátu a dále kyselinu pantothenovou, niacin, vitamin B6 a dále vitamin K, který je zejména ve vysoké koncentraci v zelených listových zeleninách, nejvíce ve špenátu, kde je také vysoká koncentrace vitaminu E. Naopak je to s vitaminem B12, který se v zelenině nevyskytuje. Zelenina je dále významným zdrojem vlákniny – pektinu a celulózy a též minerálních látek, především hořčíku a draslíku. Obsah minerálních látek v rostlinách je závislý na obsahu prvků v půdě, na klimatických podmínkách, na zralosti plodiny atd.
+Metabolismus je soubor chemických reakcí v organismu. Lze ho zjednodušeně rozdělit na dvě části Katabolismus je rozklad složitějších látek na jednodušší, kdy se zpravidla uvolňuje energie. Například při rozkladu sacharidů, tuků a bílkovin organismus získává energii pro své fungování. Anabolismus je tvorba složitějších látek z jednodušších, kdy organismus spotřebovává energii a vytváří například bílkoviny, buněčné struktury a zásobní látky. Podílí se na růstu, obnově a regeneraci tkání.

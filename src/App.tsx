@@ -7,7 +7,7 @@ import PedalPage from './pages/gear/PedalPage'
 import HomePage from './pages/HomePage'
 import EtcHostsPage from './pages/EtcHostsPage'
 import MacSetupPage from './pages/MacSetupPage'
-import QpdfPage from './pages/QpdfPage'
+import YouleanWorkflowsPage from './pages/YouleanWorkflowsPage'
 import { findCatalogueRoute } from './pages/food/catalogues'
 import { findRead, readSectionHref, readSections } from './pages/food/reads'
 import ReadPage from './pages/food/ReadPage'
@@ -17,7 +17,7 @@ import { findTabsRoute } from './pages/tabs/collections'
 import TabPage from './pages/tabs/TabPage'
 import SheetsPage from './pages/SheetsPage'
 import { findSection } from './pages/sheets/songs'
-import AudioVideoPage from './pages/AudioVideoPage'
+import CommandsPage from './pages/CommandsPage'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -42,12 +42,13 @@ function App() {
     const route = findPedal(hash)
     return route ? <PedalPage {...route} /> : <GearPage />
   }
-  // the old addresses from before the page was called audio & video still work
-  if (['#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <AudioVideoPage section="yt-dlp" />
-  if (['#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <AudioVideoPage section="ffmpeg" />
-  // whisper had a page of its own, at #whisper
-  if (['#audio-video/whisper', '#whisper'].includes(hash)) return <AudioVideoPage section="whisper" />
-  if (hash === '#qpdf') return <QpdfPage />
+  // the old addresses from before the page was called commands still work: it was audio & video
+  // (#audio-video), whisper and qpdf had pages of their own
+  if (['#commands', '#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <CommandsPage section="yt-dlp" />
+  if (['#commands/ffmpeg', '#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <CommandsPage section="ffmpeg" />
+  if (['#commands/whisper', '#audio-video/whisper', '#whisper'].includes(hash)) return <CommandsPage section="whisper" />
+  if (['#commands/qpdf', '#qpdf'].includes(hash)) return <CommandsPage section="qpdf" />
+  if (hash === '#youlean-workflows') return <YouleanWorkflowsPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <EtcHostsPage />
   const readSection = readSections.find((entry) => hash === readSectionHref(entry))

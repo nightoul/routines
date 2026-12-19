@@ -14,27 +14,33 @@ const ffmpeg: Command[] = [
   { title: 'Convert', command: 'ffmpeg -i input.webm output.mp4' },
 ]
 
+const qpdf: Command[] = [
+  { title: 'Split PDF', command: 'qpdf --empty --pages input.pdf 12-45 -- output.pdf' },
+  { title: 'or', command: 'qpdf --empty --pages input.pdf 12,45 -- output.pdf' },
+]
+
 const whisper = [
   'source ~/whisper-env/bin/activate',
   'whisper ~/Desktop/Untitled.mp3 --model large-v3 --output_dir ~/Desktop',
   'deactivate',
 ]
 
-// #audio-video shows yt-dlp, #audio-video/<id> the others
+// #commands shows yt-dlp, #commands/<id> the others
 const sections = [
-  { id: 'yt-dlp', href: '#audio-video', commands: ytDlp },
-  { id: 'ffmpeg', href: '#audio-video/ffmpeg', commands: ffmpeg },
-  { id: 'whisper', href: '#audio-video/whisper', commands: [] },
+  { id: 'yt-dlp', href: '#commands', commands: ytDlp },
+  { id: 'ffmpeg', href: '#commands/ffmpeg', commands: ffmpeg },
+  { id: 'whisper', href: '#commands/whisper', commands: [] },
+  { id: 'qpdf', href: '#commands/qpdf', commands: qpdf },
 ] as const
 
-type AudioVideoSection = (typeof sections)[number]['id']
+type CommandsSection = (typeof sections)[number]['id']
 
-function AudioVideoPage({ section }: { section: AudioVideoSection }) {
+function CommandsPage({ section }: { section: CommandsSection }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]
 
   return (
     // its pages are kept short enough not to scroll
-    <Page className="command-page compact-page audio-video-page" mainClassName="command-content" footer={`audio & video / ${current.id}`}>
+    <Page className="command-page compact-page" mainClassName="command-content" footer={`commands / ${current.id}`}>
       <nav className="page-switch" aria-label="Tools">
         {sections.map((entry) => (
           <a key={entry.id} href={entry.href} aria-current={entry === current ? 'page' : undefined}>{entry.id}</a>
@@ -59,4 +65,4 @@ function AudioVideoPage({ section }: { section: AudioVideoSection }) {
   )
 }
 
-export default AudioVideoPage
+export default CommandsPage
