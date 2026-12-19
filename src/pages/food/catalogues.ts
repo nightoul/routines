@@ -1,4 +1,4 @@
-// The catalogues of the food page: fruit, vegetables, legumes, herbs & spices. Each has its folder
+// The catalogues of the food page: fruit, vegetables, herbs & spices. Each has its folder
 // here (food/<folder>/, see the list below), holding
 //   chapters/<number>.md   the chapters: the number sets the order and the address, the first
 //                          "# " line is the title shown in the strip
@@ -64,7 +64,6 @@ function chaptersOf(folder: string): Chapter[] {
 export const catalogues: Catalogue[] = [
   ['fruit', 'fruit', 'fruit'],
   ['vegetables', 'vegetables', 'vegetables'],
-  ['legumes', 'legumes', 'legumes'],
   ['herbs', 'herbs & spices', 'herbs&spices'],
 ].map(([id, label, folder]) => ({ id, label, items: itemsOf(folder), chapters: chaptersOf(folder) }))
 

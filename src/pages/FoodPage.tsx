@@ -2,16 +2,17 @@ import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
 import Catalogue from './food/Catalogue'
 import { catalogueHref, catalogues, type CatalogueRoute } from './food/catalogues'
-import { readHref, reads } from './food/morereads/reads'
+import { readHref, readSectionHref, readSections, type ReadSection } from './food/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, herbs & spices),
-// #food/reads the reads (articles about food topics)
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, herbs & spices) or a list of
+// articles (nutrients, legumes, grains, meat, dairy, more reads)
+const order = ['recipes', 'nutrients', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'herbs', 'reads']
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
+  ...readSections.map((section) => ({ id: section.id, label: section.label, href: readSectionHref(section) })),
   ...catalogues.map((catalogue) => ({ id: catalogue.id, label: catalogue.label, href: catalogueHref(catalogue) })),
-  { id: 'reads', label: 'more reads', href: '#food/reads' },
-]
+].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
 
 function Recipes() {
   return (
@@ -33,20 +34,20 @@ function Recipes() {
   )
 }
 
-function Reads() {
-  if (reads.length === 0) return <p className="empty-note">nothing here yet</p>
+function Reads({ section }: { section: ReadSection }) {
+  if (section.reads.length === 0) return <p className="empty-note">nothing here yet</p>
   return (
     <ul className="reads-list">
-      {reads.map((read) => <li key={read.id}><a href={readHref(read)}>{read.title}<span>{read.long && <i title="long text, shown in parts">↔</i>}↗</span></a></li>)}
+      {section.reads.map((read) => <li key={read.id}><a href={readHref(read)}>{read.title}<span>↗</span></a></li>)}
     </ul>
   )
 }
 
-// a catalogue comes with its route; otherwise it's the recipes or the reads
-function FoodPage({ section, route }: { section?: 'recipes' | 'reads', route?: CatalogueRoute }) {
+// a catalogue comes with its route; otherwise it's the recipes or a list of articles
+function FoodPage({ section, route }: { section?: 'recipes' | ReadSection['id'], route?: CatalogueRoute }) {
   const current = route?.catalogue.id ?? section
   // the catalogues have their own layout: their pages are kept short enough not to scroll, but on
-  // a small screen they still can, unlike the other two sections, which are fixed to its height
+  // a small screen they still can, unlike the recipes and the lists of reads, which are fixed to its height
   const className = route ? 'food-page catalogue-page' : 'food-page compact-page'
 
   return (
@@ -57,7 +58,7 @@ function FoodPage({ section, route }: { section?: 'recipes' | 'reads', route?: C
         ))}
       </nav>
       {section === 'recipes' && <Recipes />}
-      {section === 'reads' && <Reads />}
+      {readSections.map((entry) => section === entry.id && <Reads key={entry.id} section={entry} />)}
       {route && <Catalogue catalogue={route.catalogue} item={route.item} chapter={route.chapter} />}
     </Page>
   )

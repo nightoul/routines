@@ -1,4 +1,4 @@
-# 03 sacharidy (carbs)
+# sacharidy (carbs)
 
 Většina sacharidů (s výjimkou laktózy která je živočišného původu) pochází z rostlin a plodů. Sacharidy lze rozdělit na jednoduché (kterým pak lze říkat cukry) a komplexní. Jednoduché jsou obsaženy v ovoci, medu, cukrové řepě, cukrové třtině, mléce. Tyto cukry způsobují rychlý nárůst hladiny cukru v krvi a dodávají rychlou energii. Naprostá většina ovoce obsahuje fruktózu (ovocný cukr) s výjimkou hroznů, které obsahují glukózu (hroznový cukr). Glukóza a fruktóza jsou monosacharidy. Posledním monosacharidem je galaktóza, které je součástí laktózy neboli mléčného cukru. Ten už patří mezi disacharidy spolu s maltózou (sladový cukr) a sacharózou (tzv. stolní cukr, buď řepný z cukrové řepy (sugar beets) nebo třtinový z cukrové třtiny (sugar cane); chemicky jde o kombinaci fruktózy a glukózy).
 

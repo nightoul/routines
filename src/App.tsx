@@ -9,8 +9,8 @@ import EtcHostsPage from './pages/EtcHostsPage'
 import MacSetupPage from './pages/MacSetupPage'
 import QpdfPage from './pages/QpdfPage'
 import { findCatalogueRoute } from './pages/food/catalogues'
-import { findRead } from './pages/food/morereads/reads'
-import ReadPage from './pages/food/morereads/ReadPage'
+import { findRead, readSectionHref, readSections } from './pages/food/reads'
+import ReadPage from './pages/food/ReadPage'
 import { recipes } from './pages/food/recipes/recipes'
 import TabsPage from './pages/TabsPage'
 import { findTabsRoute } from './pages/tabs/collections'
@@ -36,7 +36,7 @@ function App() {
   const recipe = recipes.find((entry) => entry.href === hash.replace(/^#recipes\//, '#food/recipes/'))
   if (recipe) return <recipe.page />
   const read = findRead(hash)
-  if (read) return <ReadPage read={read} />
+  if (read) return <ReadPage key={`${read.section}/${read.id}`} read={read} />
 
   if (hash.startsWith('#gear')) {
     const route = findPedal(hash)
@@ -50,7 +50,8 @@ function App() {
   if (hash === '#qpdf') return <QpdfPage />
   if (hash.startsWith('#mac-setup')) return <MacSetupPage />
   if (hash === '#etc-hosts') return <EtcHostsPage />
-  if (hash === '#food/reads') return <FoodPage section="reads" />
+  const readSection = readSections.find((entry) => hash === readSectionHref(entry))
+  if (readSection) return <FoodPage section={readSection.id} />
   const catalogue = findCatalogueRoute(hash)
   if (catalogue) return <FoodPage route={catalogue} />
   if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
