@@ -33,9 +33,9 @@ const sections = [
   { id: 'qpdf', href: '#commands/qpdf', commands: qpdf },
 ] as const
 
-type CommandsSection = (typeof sections)[number]['id']
+type CommandsTab = (typeof sections)[number]['id']
 
-function CommandsPage({ section }: { section: CommandsSection }) {
+function CommandsModule({ section }: { section: CommandsTab }) {
   const current = sections.find((entry) => entry.id === section) ?? sections[0]
 
   return (
@@ -65,4 +65,4 @@ function CommandsPage({ section }: { section: CommandsSection }) {
   )
 }
 
-export default CommandsPage
+export default CommandsModule

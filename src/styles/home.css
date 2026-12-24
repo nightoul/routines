@@ -1,0 +1,28 @@
+/* Home page and its floating links */
+.home-page { height: 100svh; display: flex; flex-direction: column; }
+.home-page main { min-height: 0; flex: 1; }
+.home-page footer { flex: 0 0 auto; }
+.free-links { position: absolute; inset: 22% 0 0; pointer-events: none; }
+.free-links a { position: absolute; padding: 10px 14px; color: #aeb5af; font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .11em; text-decoration: none; pointer-events: auto; transition: color .2s ease, transform .2s ease; }
+.free-links a::after { position: absolute; right: 14px; bottom: 10px; left: 14px; height: 1px; background: rgba(221, 227, 221, .55); content: ''; }
+.free-links a:hover { color: #fff; transform: translate(3px, -3px); }
+.free-links a:nth-child(1) { top: -4%; left: 42%; }
+.free-links a:nth-child(2) { top: 22%; left: 79%; }
+.free-links a:nth-child(3) { top: 43%; left: 56%; }
+.free-links a:nth-child(4) { top: 61%; left: 82%; }
+.free-links a:nth-child(5) { top: 78%; left: 46%; }
+.free-links a:nth-child(6) { top: 88%; left: 12%; }
+.free-links a:nth-child(7) { top: 94%; left: 72%; }
+.free-links a:nth-child(8) { top: -9%; left: 84%; }
+@media (max-width: 800px) {
+  .free-links { inset: 52% 0 0; }
+  .free-links a { font-size: 9px; }
+  .free-links a:nth-child(1) { top: 2%; left: 7%; }
+  .free-links a:nth-child(2) { top: 27%; left: 43%; }
+  .free-links a:nth-child(3) { top: 40%; left: 16%; }
+  .free-links a:nth-child(4) { top: 53%; left: 51%; }
+  .free-links a:nth-child(5) { top: 66%; left: 9%; }
+  .free-links a:nth-child(6) { top: 79%; left: 42%; }
+  .free-links a:nth-child(7) { top: 91%; left: 14%; }
+  .free-links a:nth-child(8) { top: -3%; left: 62%; }
+}

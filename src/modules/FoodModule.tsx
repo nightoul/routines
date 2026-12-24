@@ -44,7 +44,7 @@ function Reads({ section }: { section: ReadSection }) {
 }
 
 // a catalogue comes with its route; otherwise it's the recipes or a list of articles
-function FoodPage({ section, route }: { section?: 'recipes' | ReadSection['id'], route?: CatalogueRoute }) {
+function FoodModule({ section, route }: { section?: 'recipes' | ReadSection['id'], route?: CatalogueRoute }) {
   const current = route?.catalogue.id ?? section
   // the catalogues have their own layout: their pages are kept short enough not to scroll, but on
   // a small screen they still can, unlike the recipes and the lists of reads, which are fixed to its height
@@ -64,4 +64,4 @@ function FoodPage({ section, route }: { section?: 'recipes' | ReadSection['id'],
   )
 }
 
-export default FoodPage
+export default FoodModule

@@ -2,7 +2,7 @@ import Page from '../components/Page'
 import SongTable from '../components/SongTable'
 import { sectionHref, sections, type Section } from './sheets/songs'
 
-function SheetsPage({ section }: { section: Section }) {
+function SheetsModule({ section }: { section: Section }) {
   return (
     <Page className="table-page tabs-page" mainClassName="table-content" footer={`sheets / ${section.id}`}>
       <nav className="page-switch" aria-label="Tables">
@@ -15,4 +15,4 @@ function SheetsPage({ section }: { section: Section }) {
   )
 }
 
-export default SheetsPage
+export default SheetsModule

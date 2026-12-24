@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react'
-import './App.css'
-import FoodPage from './pages/FoodPage'
-import GearPage from './pages/GearPage'
-import { findPedal } from './pages/gear/pedals'
-import PedalPage from './pages/gear/PedalPage'
-import HomePage from './pages/HomePage'
-import EtcHostsPage from './pages/EtcHostsPage'
-import MacSetupPage from './pages/MacSetupPage'
-import YouleanWorkflowsPage from './pages/YouleanWorkflowsPage'
-import { findCatalogueRoute } from './pages/food/catalogues'
-import { findRead, readSectionHref, readSections } from './pages/food/reads'
-import ReadPage from './pages/food/ReadPage'
-import { recipes } from './pages/food/recipes/recipes'
-import TabsPage from './pages/TabsPage'
-import { findTabsRoute } from './pages/tabs/collections'
-import TabPage from './pages/tabs/TabPage'
-import SheetsPage from './pages/SheetsPage'
-import { findSection } from './pages/sheets/songs'
-import CommandsPage from './pages/CommandsPage'
+import FoodModule from './modules/FoodModule'
+import GearModule from './modules/GearModule'
+import { findPedal } from './modules/gear/pedals'
+import PedalPage from './modules/gear/PedalPage'
+import HomePage from './modules/HomePage'
+import EtcHostsModule from './modules/EtcHostsModule'
+import MacSetupModule from './modules/MacSetupModule'
+import YouleanWorkflowsModule from './modules/YouleanWorkflowsModule'
+import { findCatalogueRoute } from './modules/food/catalogues'
+import { findRead, readSectionHref, readSections } from './modules/food/reads'
+import ReadPage from './modules/food/ReadPage'
+import { recipes } from './modules/food/recipes/recipes'
+import TabsModule from './modules/TabsModule'
+import { findTabsRoute } from './modules/tabs/collections'
+import TabPage from './modules/tabs/TabPage'
+import SheetsModule from './modules/SheetsModule'
+import { findSection } from './modules/sheets/songs'
+import CommandsModule from './modules/CommandsModule'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -40,27 +39,27 @@ function App() {
 
   if (hash.startsWith('#gear')) {
     const route = findPedal(hash)
-    return route ? <PedalPage {...route} /> : <GearPage />
+    return route ? <PedalPage {...route} /> : <GearModule />
   }
-  // the old addresses from before the page was called commands still work: it was audio & video
-  // (#audio-video), whisper and qpdf had pages of their own
-  if (['#commands', '#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <CommandsPage section="yt-dlp" />
-  if (['#commands/ffmpeg', '#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <CommandsPage section="ffmpeg" />
-  if (['#commands/whisper', '#audio-video/whisper', '#whisper'].includes(hash)) return <CommandsPage section="whisper" />
-  if (['#commands/qpdf', '#qpdf'].includes(hash)) return <CommandsPage section="qpdf" />
-  if (hash === '#youlean-workflows') return <YouleanWorkflowsPage />
-  if (hash.startsWith('#mac-setup')) return <MacSetupPage />
-  if (hash === '#etc-hosts') return <EtcHostsPage />
+  // the old addresses from before the module was called commands still work: it was audio & video
+  // (#audio-video), whisper and qpdf were modules of their own
+  if (['#commands', '#audio-video', '#yt-dlp-ffmpeg', '#yt-dlp'].includes(hash)) return <CommandsModule section="yt-dlp" />
+  if (['#commands/ffmpeg', '#audio-video/ffmpeg', '#yt-dlp-ffmpeg/ffmpeg', '#trim-convert'].includes(hash)) return <CommandsModule section="ffmpeg" />
+  if (['#commands/whisper', '#audio-video/whisper', '#whisper'].includes(hash)) return <CommandsModule section="whisper" />
+  if (['#commands/qpdf', '#qpdf'].includes(hash)) return <CommandsModule section="qpdf" />
+  if (hash === '#youlean-workflows') return <YouleanWorkflowsModule />
+  if (hash.startsWith('#mac-setup')) return <MacSetupModule />
+  if (hash === '#etc-hosts') return <EtcHostsModule />
   const readSection = readSections.find((entry) => hash === readSectionHref(entry))
-  if (readSection) return <FoodPage section={readSection.id} />
+  if (readSection) return <FoodModule section={readSection.id} />
   const catalogue = findCatalogueRoute(hash)
-  if (catalogue) return <FoodPage route={catalogue} />
-  if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodPage section="recipes" />
+  if (catalogue) return <FoodModule route={catalogue} />
+  if (hash.startsWith('#food') || hash.startsWith('#recipes')) return <FoodModule section="recipes" />
   // the artists' sheets used to be a table of the tabs page
-  if (hash.startsWith('#sheets') || hash === '#tabs/piano') return <SheetsPage section={findSection(hash)} />
+  if (hash.startsWith('#sheets') || hash === '#tabs/piano') return <SheetsModule section={findSection(hash)} />
   if (hash.startsWith('#tabs')) {
     const { collection, song } = findTabsRoute(hash)
-    return song ? <TabPage collection={collection} song={song} /> : <TabsPage collection={collection} />
+    return song ? <TabPage collection={collection} song={song} /> : <TabsModule collection={collection} />
   }
   return <HomePage />
 }

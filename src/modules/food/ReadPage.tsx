@@ -13,7 +13,7 @@ function ReadPage({ read }: { read: Read }) {
   const text = read.parts[current] ?? ''
 
   return (
-    <Page className="reading-page compact-page" mainClassName="reading-content" footer={`food / ${label} / ${read.title}`}>
+    <Page className="reading-page compact-page" mainClassName="reading-content read-content" footer={`food / ${label} / ${read.title}`}>
       <section className="reading-section">
         <a className="back-link" href={readSectionHref(read.section)}>{label}</a>
         <article className="markdown-doc" lang="cs">

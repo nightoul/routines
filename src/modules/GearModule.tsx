@@ -36,7 +36,7 @@ function useColumnFilter(column: Column) {
   return { cell, keeps }
 }
 
-function GearPage() {
+function GearModule() {
   // the columns never change, so the hooks are always called in the same order
   const filters = columns.map(useColumnFilter)
   const shown = pedals.filter((pedal) => filters.every((filter) => filter.keeps(pedal)))
@@ -67,4 +67,4 @@ function GearPage() {
   )
 }
 
-export default GearPage
+export default GearModule

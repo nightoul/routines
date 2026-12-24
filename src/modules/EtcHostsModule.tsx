@@ -11,7 +11,7 @@ function CommandBlock({ command }: { command: string }) {
   return <div className="hosts-command"><code>{command}</code><CopyCommand command={command} /></div>
 }
 
-function EtcHostsPage() {
+function EtcHostsModule() {
   return (
     <Page className="command-page compact-page" mainClassName="command-content hosts-content" footer="etc / hosts / 06">
       <section className="hosts-group" aria-label="Instagram hosts file instructions">
@@ -26,4 +26,4 @@ function EtcHostsPage() {
   )
 }
 
-export default EtcHostsPage
+export default EtcHostsModule

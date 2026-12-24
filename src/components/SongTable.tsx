@@ -1,6 +1,6 @@
 import Chooser from './Chooser'
 import { useFilter } from './useFilter'
-import type { Song } from '../pages/tabs/song'
+import type { Song } from '../modules/tabs/song'
 
 // "The Notwist" is sorted as "Notwist"
 const sortName = (artist: string) => artist.replace(/^the\s+/i, '')

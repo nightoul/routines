@@ -8,7 +8,7 @@ import DynovaPage from './soups/DynovaPage'
 import MrkvovaPage from './soups/MrkvovaPage'
 import SpenatovaPage from './soups/SpenatovaPage'
 
-// Every recipe page lives in src/pages/food/recipes/<category>/<Name>Page.tsx.
+// Every recipe page lives in src/modules/food/recipes/<category>/<Name>Page.tsx.
 // Listing it here puts it on the food page's recipes and gives it its #food/recipes/<category>/<name> route.
 export type Recipe = {
   name: string

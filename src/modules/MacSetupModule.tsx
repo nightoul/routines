@@ -64,7 +64,7 @@ function backToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-function MacSetupPage() {
+function MacSetupModule() {
   useEffect(() => {
     const scrollToSection = () => {
       const [, section] = window.location.hash.split('/')
@@ -305,4 +305,4 @@ function MacSetupPage() {
   )
 }
 
-export default MacSetupPage
+export default MacSetupModule

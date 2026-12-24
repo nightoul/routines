@@ -1,6 +1,6 @@
 import Page from '../components/Page'
 
-function YouleanWorkflowsPage() {
+function YouleanWorkflowsModule() {
   return (
     <Page className="command-page compact-page" mainClassName="command-content" footer="youlean workflows / 03">
       <p className="empty-note">nothing here yet</p>
@@ -8,4 +8,4 @@ function YouleanWorkflowsPage() {
   )
 }
 
-export default YouleanWorkflowsPage
+export default YouleanWorkflowsModule

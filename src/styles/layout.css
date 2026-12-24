@@ -1,0 +1,26 @@
+/* Page shell shared by every page: header, main, footer, headings, compact (no-scroll) layout */
+.site { position: relative; min-height: 100svh; overflow: hidden; background: radial-gradient(circle at 52% 34%, #1c1e1d 0, #101111 55%); }
+.compact-page { height: 100svh; display: flex; flex-direction: column; }
+.compact-page .command-content, .compact-page .food-content, .compact-page .reading-content { min-height: 0; flex: 1; }
+.compact-page footer { flex: 0 0 auto; }
+.reactive-grid { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+header, main, footer { position: relative; z-index: 1; width: calc(100% - 80px); margin: 0 auto; }
+header { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 32px 0; color: #b0b4b0; font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .19em; text-transform: lowercase; }
+.brand { color: #f5f6f4; font-weight: 600; text-decoration: none; }
+.brand::before { display: inline-block; width: 5px; height: 5px; margin: 0 8px 1px 0; border-radius: 50%; background: #d7dfd9; content: ''; }
+header p { margin: 0; }
+main { min-height: calc(100svh - 125px); padding-top: clamp(110px, 13vh, 178px); }
+h1 { max-width: 930px; margin: 76px 0 0; color: #f3f4f2; font-size: clamp(72px, 11.2vw, 185px); font-weight: 300; line-height: .83; letter-spacing: -.055em; }
+.title-dot { color: #d7ddd8; }
+footer { display: flex; justify-content: space-between; padding: 22px 0 30px; color: #8e948f; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; text-transform: lowercase; }
+.site:not(.home-page) footer { justify-content: flex-end; }
+@media (max-width: 800px) {
+  header, main, footer { width: calc(100% - 34px); }
+  header { grid-template-columns: 1fr auto; }
+  header p { display: none; }
+  main { min-height: calc(100svh - 102px); padding-top: 105px; }
+  h1 { margin-top: 60px; font-size: clamp(66px, 18vw, 118px); }
+  footer { padding-top: 26px; }
+  .compact-page { display: block; height: auto; min-height: 100svh; overflow: visible; }
+  .compact-page .command-content, .compact-page .food-content, .compact-page .reading-content { min-height: calc(100svh - 102px); }
+}

@@ -2,7 +2,7 @@ import Page from '../components/Page'
 import SongTable from '../components/SongTable'
 import { collectionHref, collections, songHref, type Collection } from './tabs/collections'
 
-function TabsPage({ collection }: { collection: Collection }) {
+function TabsModule({ collection }: { collection: Collection }) {
   return (
     <Page className="table-page tabs-page" mainClassName="table-content" footer={`tabs / ${collection.name.replace(' tabs', '')}`}>
       <nav className="page-switch" aria-label="Tables">
@@ -15,4 +15,4 @@ function TabsPage({ collection }: { collection: Collection }) {
   )
 }
 
-export default TabsPage
+export default TabsModule

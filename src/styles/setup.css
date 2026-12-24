@@ -1,0 +1,12 @@
+/* Mac setup page */
+@media (max-width: 800px) {
+  .setup-page > header { padding-right: 17px; padding-left: 17px; }
+  .setup-content { width: calc(100% - 34px); padding-top: 48px; }
+  .setup-nav { margin-bottom: 14px; gap: 14px 18px; }
+  .preference-group { padding-bottom: 30px; margin-bottom: 30px; }
+  .shortcut-list li { display: block; }
+  .shortcut-list kbd { display: block; }
+  .setup-command code { font-size: 11px; }
+  .preference-group .app-chips { --chip-padding: 6px 11px; }
+  .preference-group .app-chips li { font-size: 13px; }
+}
