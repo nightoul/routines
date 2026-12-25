@@ -1,6 +1,6 @@
-# bílkoviny (proteins)
+# bílkoviny
 
-Bílkoviny jsou složité makromolekulární látky, jejichž základní stavební složkou jsou aminokyseliny (amino acids). V trávicím traktu jsou bílkoviny rozkládány trávicími enzymy na aminokyseliny a kratší peptidy, které se následně vstřebávají ve střevě. Organismus je pak využívá k syntéze vlastních bílkovin. Aminokyselin je známo několik stovek, ale v lidských bílkovinách se běžně nachází 20 standardních proteinogenních aminokyselin.
+Bílkoviny (proteins) jsou složité makromolekulární látky, jejichž základní stavební složkou jsou aminokyseliny (amino acids). V trávicím traktu jsou bílkoviny rozkládány trávicími enzymy na aminokyseliny a kratší peptidy, které se následně vstřebávají ve střevě. Organismus je pak využívá k syntéze vlastních bílkovin. Aminokyselin je známo několik stovek, ale v lidských bílkovinách se běžně nachází 20 standardních proteinogenních aminokyselin.
 
 Devět z těchto 20 aminokyselin si lidské tělo nedokáže samo vytvořit, a proto je musíme přijímat potravou. Nazýváme je esenciální aminokyseliny: valin, leucin, isoleucin, lysin, methionin, threonin, fenylalanin, tryptofan a histidin.
 
