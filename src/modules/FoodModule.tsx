@@ -2,10 +2,11 @@ import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
 import Catalogue from './food/Catalogue'
 import { catalogueHref, catalogues, type CatalogueRoute } from './food/catalogues'
-import { readHref, readSectionHref, readSections, type ReadSection } from './food/reads'
+import ReadView from './food/ReadView'
+import { readSectionHref, readSections, type Read, type ReadSection } from './food/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, herbs & spices) or a list of
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, herbs & spices) or a section of
 // articles (nutrients, legumes, grains, meat, dairy, more reads)
 const order = ['recipes', 'nutrients', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'herbs', 'reads']
 const sections = [
@@ -34,31 +35,26 @@ function Recipes() {
   )
 }
 
-function Reads({ section }: { section: ReadSection }) {
-  if (section.reads.length === 0) return <p className="empty-note">nothing here yet</p>
-  return (
-    <ul className="reads-list">
-      {section.reads.map((read) => <li key={read.id}><a href={readHref(read)}>{read.title}<span>↗</span></a></li>)}
-    </ul>
-  )
-}
-
-// a catalogue comes with its route; otherwise it's the recipes or a list of articles
-function FoodModule({ section, route }: { section?: 'recipes' | ReadSection['id'], route?: CatalogueRoute }) {
+// a catalogue comes with its route; otherwise it's the recipes or a section of articles, which
+// shows the chosen article, or the first one
+function FoodModule({ section, read, route }: { section?: 'recipes' | ReadSection['id'], read?: Read, route?: CatalogueRoute }) {
   const current = route?.catalogue.id ?? section
   // the catalogues have their own layout: their pages are kept short enough not to scroll, but on
-  // a small screen they still can, unlike the recipes and the lists of reads, which are fixed to its height
+  // a small screen they still can, unlike the recipes and the sections of articles, which are fixed to its height
   const className = route ? 'food-page catalogue-page' : 'food-page compact-page'
+  const readSection = readSections.find((entry) => entry.id === section)
+  const shown = read ?? readSection?.reads[0]
+  const label = sections.find((entry) => entry.id === current)?.label
 
   return (
-    <Page className={className} mainClassName="food-content" footer={`food / ${sections.find((entry) => entry.id === current)?.label}`}>
+    <Page className={className} mainClassName={readSection ? 'food-content read-content' : 'food-content'} footer={`food / ${label}${shown ? ` / ${shown.title}` : ''}`}>
       <nav className="page-switch" aria-label="Food">
         {sections.map((entry) => (
           <a key={entry.id} href={entry.href} aria-current={entry.id === current ? 'page' : undefined}>{entry.label}</a>
         ))}
       </nav>
       {section === 'recipes' && <Recipes />}
-      {readSections.map((entry) => section === entry.id && <Reads key={entry.id} section={entry} />)}
+      {readSection && <ReadView key={`${readSection.id}/${shown?.id}`} section={readSection} read={shown} />}
       {route && <Catalogue catalogue={route.catalogue} item={route.item} chapter={route.chapter} />}
     </Page>
   )

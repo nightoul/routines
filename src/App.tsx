@@ -9,7 +9,6 @@ import MacSetupModule from './modules/MacSetupModule'
 import YouleanWorkflowsModule from './modules/YouleanWorkflowsModule'
 import { findCatalogueRoute } from './modules/food/catalogues'
 import { findRead, readSectionHref, readSections } from './modules/food/reads'
-import ReadPage from './modules/food/ReadPage'
 import { recipes } from './modules/food/recipes/recipes'
 import TabsModule from './modules/TabsModule'
 import { findTabsRoute } from './modules/tabs/collections'
@@ -35,7 +34,7 @@ function App() {
   const recipe = recipes.find((entry) => entry.href === hash.replace(/^#recipes\//, '#food/recipes/'))
   if (recipe) return <recipe.page />
   const read = findRead(hash)
-  if (read) return <ReadPage key={`${read.section}/${read.id}`} read={read} />
+  if (read) return <FoodModule section={read.section} read={read} />
 
   if (hash.startsWith('#gear')) {
     const route = findPedal(hash)
