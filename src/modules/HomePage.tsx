@@ -1,10 +1,11 @@
 import ReactiveGrid from '../components/ReactiveGrid'
+import LanguagePicker from '../components/LanguagePicker'
 
 function HomePage() {
   return (
     <div className="site home-page">
       <ReactiveGrid />
-      <header><a className="brand" href="#top">routines</a><p>sept 22 / 2026</p></header>
+      <header><a className="brand" href="#top">routines</a><p>sept 22 / 2026</p><LanguagePicker /></header>
       <main id="top">
         <h1>routines<span className="title-dot">.</span></h1>
         <nav className="free-links" aria-label="Modules">
