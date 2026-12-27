@@ -16,12 +16,26 @@ export type Recipe = {
   page: ComponentType
 }
 
+// An A4 card: a PDF made elsewhere and put into recipes/cards/, offered for download. The file name
+// gives the name shown: 02_tomato-soup.pdf is listed as "tomato soup", in the order of the numbers.
+export type Card = { name: string, fileName: string, url: string }
+
 type Category = {
   name: string
   className: string
   recipes: Recipe[]
+  cards?: Card[]
   comingSoon: number
 }
+
+const cardFiles = import.meta.glob<string>('./cards/*.pdf', { query: '?url', import: 'default', eager: true })
+
+const cards: Card[] = Object.entries(cardFiles)
+  .map(([path, url]) => {
+    const fileName = path.replace(/^.*\//, '')
+    return { name: fileName.replace(/\.pdf$/, '').replace(/^\d+[-_]/, '').replaceAll(/[-_]/g, ' '), fileName, url }
+  })
+  .sort((a, b) => a.fileName.localeCompare(b.fileName, 'cs'))
 
 export const categories: Category[] = [
   {
@@ -61,10 +75,11 @@ export const categories: Category[] = [
     comingSoon: 0,
   },
   {
-    name: 'other',
-    className: 'other',
+    name: 'cards',
+    className: 'cards',
     recipes: [],
-    comingSoon: 3,
+    cards,
+    comingSoon: cards.length ? 0 : 1,
   },
 ]
 

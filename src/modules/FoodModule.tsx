@@ -6,9 +6,9 @@ import ReadView from './food/ReadView'
 import { readSectionHref, readSections, type Read, type ReadSection } from './food/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, herbs & spices) or a section of
-// articles (nutrients, legumes, grains, meat, dairy, more reads)
-const order = ['recipes', 'nutrients', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'herbs', 'reads']
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, grains, meat, dairy, oils,
+// herbs & spices) or the readings, a section of articles
+const order = ['recipes', 'readings', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'oils', 'herbs']
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
   ...readSections.map((section) => ({ id: section.id, label: section.label, href: readSectionHref(section) })),
@@ -24,6 +24,9 @@ function Recipes() {
           <ol>
             {category.recipes.map((recipe) => (
               <li key={recipe.href}><a href={recipe.href}>{recipe.name}<span>↗</span></a></li>
+            ))}
+            {category.cards?.map((card) => (
+              <li key={card.url}><a href={card.url} download={card.fileName}>{card.name}<span>↓</span></a></li>
             ))}
             {Array.from({ length: category.comingSoon }, (_, slot) => (
               <li key={`coming-soon-${slot}`}><span className="recipe-placeholder">coming soon</span></li>

@@ -8,7 +8,10 @@
    arrows at the bottom of the page wherever the text ends */
 .food-content.read-content { display: flex; flex-direction: column; padding-bottom: 10px; }
 .read-content .page-switch { margin-bottom: 24px; }
-.read-layout { display: grid; flex: 1; grid-template-columns: 210px minmax(0, 860px); gap: 48px; min-height: 0; }
+.read-layout { display: grid; flex: 1; grid-template-columns: 210px minmax(0, 860px); gap: 48px; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.read-layout .pedal-side { align-self: stretch; max-height: 100%; overflow-y: auto; }
+.read-layout .pedal-sections, .read-group { gap: 2px; }
+.read-layout .pedal-sections a { padding: 6px 12px; }
 .read-main { position: relative; display: flex; flex-direction: column; min-height: 0; }
 .read-main .markdown-doc { margin-bottom: 14px; }
 .read-main .reading-steps { position: absolute; bottom: 0; left: 0; margin: 0; }
@@ -21,7 +24,8 @@
 @media (max-width: 800px) {
   .reading-content { width: calc(100% - 34px); padding-top: 24px; }
   .recipe-grid { grid-template-columns: 1fr; }
-  .read-layout { grid-template-columns: 1fr; gap: 20px; }
+  .read-layout { grid-template-columns: 1fr; grid-template-rows: auto; gap: 20px; }
+  .read-layout .pedal-side { max-height: none; overflow: visible; }
   .read-main .reading-steps { position: static; margin-top: 14px; }
   .recipe-card { min-height: auto; }
 }
@@ -33,7 +37,7 @@
 .recipe-category.lunch { top: 4%; left: 58%; width: min(280px, 29vw); }
 .recipe-category.salads { top: 67%; left: 13%; width: min(185px, 20vw); }
 .recipe-category.soups { top: 56%; left: 43%; width: min(155px, 17vw); }
-.recipe-category.other { top: 47%; left: 78%; width: min(190px, 20vw); }
+.recipe-category.cards { top: 47%; left: 78%; width: min(190px, 20vw); }
 .category-heading { display: flex; align-items: baseline; gap: 7px; }
 .category-heading > span { color: #8e978f; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .11em; }
 .category-heading > span::before { display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px 0; border-radius: 50%; background: #c9d2ca; content: ''; }
@@ -64,3 +68,7 @@
 .markdown-doc ul, .markdown-doc ol { margin: 0 0 14px; padding-left: 20px; }
 .markdown-doc li + li { margin-top: 4px; }
 .markdown-doc strong { color: #e2e7e1; font-weight: 500; }
+/* the groups of a section's sidebar: a miniheader, with a separator line above all but the first */
+.read-group { display: flex; flex-direction: column; gap: 4px; }
+.read-group + .read-group { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 237, 232, .14); }
+.read-group p { margin: 0 0 6px 12px; color: #737a74; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; }
