@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Page from '../components/Page'
 import { twoDigits } from '../components/twoDigits'
 import Catalogue from './food/Catalogue'
@@ -6,9 +7,9 @@ import ReadView from './food/ReadView'
 import { readSectionHref, readSections, type Read, type ReadSection } from './food/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, grains, meat, dairy, oils,
-// herbs & spices) or the readings, a section of articles
-const order = ['recipes', 'readings', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'oils', 'herbs']
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, grains, meat & fish, dairy,
+// nuts & seeds, herbs & spices) or the readings, a section of articles
+const order = ['recipes', 'readings', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'nuts', 'herbs']
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
   ...readSections.map((section) => ({ id: section.id, label: section.label, href: readSectionHref(section) })),
@@ -53,7 +54,10 @@ function FoodModule({ section, read, route }: { section?: 'recipes' | ReadSectio
     <Page className={className} mainClassName={readSection ? 'food-content read-content' : 'food-content'} footer={`food / ${label}${shown ? ` / ${shown.title}` : ''}`}>
       <nav className="page-switch" aria-label="Food">
         {sections.map((entry) => (
-          <a key={entry.id} href={entry.href} aria-current={entry.id === current ? 'page' : undefined}>{entry.label}</a>
+          <Fragment key={entry.id}>
+            <a href={entry.href} aria-current={entry.id === current ? 'page' : undefined}>{entry.label}</a>
+            {entry.id === 'readings' && <span className="page-switch-divider" aria-hidden="true" />}
+          </Fragment>
         ))}
       </nav>
       {section === 'recipes' && <Recipes />}
