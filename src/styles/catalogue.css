@@ -13,25 +13,36 @@
 .catalogue-alphabet > * { min-width: 16px; padding: 4px 2px; text-align: center; }
 .catalogue-alphabet span { color: #4c514d; }
 .catalogue-alphabet a { color: #edf0ed; text-decoration: none; }
+.catalogue-alphabet > .letter { position: relative; min-width: 0; padding: 0; }
+.catalogue-alphabet .letter > a { display: block; min-width: 16px; padding: 4px 2px; text-align: center; }
+.letter-menu { position: absolute; top: 100%; left: 50%; z-index: 5; display: none; min-width: 120px; margin: 6px 0 0; padding: 6px; list-style: none; border: 1px solid rgba(232, 237, 232, .18); background: rgba(16, 17, 17, .96); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); text-transform: none; white-space: nowrap; transform: translateX(-50%); }
+.letter-menu::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; }
+.letter.left .letter-menu { left: 0; transform: none; }
+.letter.right .letter-menu { left: auto; right: 0; transform: none; }
+.letter.with-menu:hover .letter-menu, .letter.with-menu:focus-within .letter-menu { display: block; }
+.letter-menu a { display: block; min-width: 0; padding: 6px 10px; color: #aeb5af; font-size: 11px; letter-spacing: .04em; text-align: left; }
+.catalogue-alphabet .letter-menu a:hover { background: rgba(232, 237, 232, .08); color: #fff; }
+.catalogue-alphabet .letter-menu a[aria-current] { background: rgba(232, 237, 232, .12); color: #fff; }
 .catalogue-alphabet a[aria-current] { background: #edf0ed; color: #101111; }
-.catalogue-entry { display: grid; grid-template-columns: clamp(260px, calc((100svh - 340px) * .8), 350px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.catalogue-entry { display: grid; grid-template-columns: clamp(260px, calc(100svh - 320px), 520px) minmax(0, 1fr); gap: 48px; align-items: start; }
 .catalogue-entry .markdown-doc h1 { display: inline; margin-right: 14px; }
 .catalogue-entry .markdown-doc h1 + p { display: inline; color: #8e978f; font-size: 13px; }
 .catalogue-entry .markdown-doc h1 + p + p { margin-top: 28px; }
 .catalogue-entry .markdown-doc p > strong:first-child { color: #aeb5af; font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; }
-.catalogue-carousel { display: flex; flex-direction: column; gap: 10px; }
-.catalogue-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: rgba(255, 255, 255, .025); }
-.catalogue-frame img { width: 100%; height: 100%; object-fit: cover; }
+.catalogue-frame { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; aspect-ratio: 1; background: rgba(255, 255, 255, .025); }
+.catalogue-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.picture-arrow { position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 12, 11, .55); color: #edf0ed; font: 400 14px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; transition: opacity .18s ease, background .18s ease; }
+.picture-arrow.previous { left: 10px; }
+.picture-arrow.next { right: 10px; }
+.catalogue-frame:hover .picture-arrow, .picture-arrow:focus-visible { opacity: .8; }
+.catalogue-frame .picture-arrow:hover { background: rgba(10, 12, 11, .85); opacity: 1; }
+@media (hover: none) { .picture-arrow { opacity: .8; } }
 .catalogue-steps { display: flex; justify-content: space-between; align-items: center; color: #737a74; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; }
 .catalogue-arrow { padding: 4px 8px; border: 0; background: none; color: #aeb5af; font: 400 13.333px/normal system-ui, sans-serif; letter-spacing: normal; text-decoration: none; cursor: pointer; }
 button.catalogue-arrow:hover, a.catalogue-arrow:hover { color: #fff; }
-.catalogue-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.catalogue-slots > * { aspect-ratio: 1; padding: 0; border: 1px solid rgba(232, 237, 232, .14); background: none; }
-.catalogue-slots button { overflow: hidden; cursor: pointer; opacity: .55; }
-.catalogue-slots button[aria-current="true"] { border-color: #edf0ed; opacity: 1; }
-.catalogue-slots img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 800px) {
   .catalogue-entry { grid-template-columns: 1fr; gap: 28px; }
+  .item-facts { position: static; justify-content: flex-end; margin-bottom: 14px; }
   .catalogue-alphabet { justify-content: flex-start; }
 }
 .catalogue-page { display: flex; flex-direction: column; }
@@ -39,5 +50,22 @@ button.catalogue-arrow:hover, a.catalogue-arrow:hover { color: #fff; }
 .catalogue-page footer { flex: 0 0 auto; }
 .catalogue-page .page-switch { margin-bottom: 24px; }
 .catalogue-text { position: relative; max-width: 760px; }
-.catalogue-next { position: absolute; top: 0; right: 0; }
-span.catalogue-next { cursor: default; }
+.item-facts { position: absolute; top: -4px; right: 0; display: flex; align-items: center; gap: 18px; }
+.item-facts p { margin: 0; }
+.price-tag-wrap { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); transform: rotate(-3deg); }
+.price-tag { position: relative; display: block; padding: 8px 14px 8px 28px; background: linear-gradient(135deg, #f1ebd8, #d8cfb4); color: #1d1c17; font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; white-space: nowrap; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
+.price-tag::before { content: ""; position: absolute; left: 13px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #101111; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); }
+
+/* nutrition: a small symbol after the names, the table of nutrients opens on hover */
+.catalogue-entry .markdown-doc .nutrition-info + * { margin-top: 28px; }
+.nutrition-info { position: relative; display: inline-block; margin-left: 9px; vertical-align: 1px; outline: none; }
+.nutrition-symbol { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1px solid rgba(232, 237, 232, .4); border-radius: 50%; color: #aeb5af; font: italic 600 11px/1 Georgia, serif; cursor: help; transition: background .15s ease, color .15s ease; }
+.nutrition-info:hover .nutrition-symbol, .nutrition-info:focus .nutrition-symbol { background: #edf0ed; color: #101111; }
+.nutrition-popup { position: absolute; z-index: 5; top: 100%; left: -10px; display: none; padding-top: 10px; }
+.nutrition-info:hover .nutrition-popup, .nutrition-info:focus .nutrition-popup { display: block; }
+.nutrition-table { min-width: 240px; border-collapse: collapse; background: #171918; border: 1px solid rgba(232, 237, 232, .16); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); font: 400 13px/1.3 system-ui, sans-serif; color: #e2e7e1; }
+.nutrition-table caption { caption-side: top; padding: 10px 14px 6px; text-align: left; color: #8e978f; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; background: #171918; border: 1px solid rgba(232, 237, 232, .16); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.nutrition-table th, .nutrition-table td { padding: 5px 14px; border-top: 1px solid rgba(232, 237, 232, .08); font-weight: 400; text-align: left; }
+.nutrition-table td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nutrition-table .sub th { padding-left: 28px; color: #8e978f; font-size: 12px; }
+.nutrition-table .sub td { color: #8e978f; font-size: 12px; }

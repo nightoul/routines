@@ -6,7 +6,10 @@
 //   <item>/                one folder for each item, with
 //     info.md              the text; its first "# " line is the item's full name and decides its
 //                          letter, and the line under it holds the English, Latin, Russian and
-//                          Portuguese names
+//                          Portuguese names; a "**cena:** ..." line is shown as a price tag in the
+//                          top right corner, a "**výživové hodnoty (na 100 g):** 422 kcal, ..." line as a
+//                          small symbol after the names (its table opens on hover), and a
+//                          "**hmotnost:** ..." line is not shown at all; none of them is in the text
 //     images/              its pictures, shown in file name order
 //     credits.json         not shown; records where borrowed pictures came from, and their licenses
 // Addresses: #food/<id> (the first item), #food/<id>/<item>, #food/<id>/kapitola-<number>, where
