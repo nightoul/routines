@@ -3,30 +3,15 @@ import RecipePage from '../RecipePage'
 function PeceneHroznyPage() {
   return (
     <RecipePage category="obědy" name="pečené hrozny">
-      <div className="recipe-grid">
-        <article className="recipe-card">
-          <h2>suroviny</h2>
-          <ul>
-            <li>2 střední batáty (asi 500 g)</li>
-            <li>1 konzerva cizrny (400 g / asi 240 g po slití)</li>
-            <li>250 g bezsemenných hroznů</li>
-            <li>125 g mozzarelly / 150 g fety</li>
-            <li>2 lžíce olivového oleje</li>
-            <li>tymián / rozmarýn / oregano</li>
-            <li>sůl a čerstvě mletý pepř</li>
-          </ul>
-        </article>
-        <article className="recipe-card">
-          <h2>postup</h2>
-          <ol>
-            <li>Rozehřej troubu. Nakrájej batáty.</li>
-            <li>Na pekáč dej 1 lžíci oleje, v jedné vrstvě rozprostři batáty, osol a opepři. Peč <strong>20 minut</strong>.</li>
-            <li>Slij a osuš cizrnu. Připrav hrozny.</li>
-            <li>Po 20 minutách přidej cizrnu a hrozny a peč dalších <strong>15 minut</strong>.</li>
-            <li>Přidej mozzarellu na posledních <strong>5 minut</strong>.</li>
-          </ol>
-        </article>
-      </div>
+      <article className="recipe-paper">
+        <h2>postup</h2>
+        <ul>
+          <li>rozehřát troubu na 200</li>
+          <li>2-3 batáty nakrájet a na plech. Olej, tymián, sůl. 20min</li>
+          <li>slít cizrnu a na druhý plech.</li>
+          <li>Po 10min přidat mozarellu a hrozny. 15min</li>
+        </ul>
+      </article>
     </RecipePage>
   )
 }

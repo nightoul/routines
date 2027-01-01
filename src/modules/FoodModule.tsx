@@ -7,9 +7,9 @@ import ReadView from './food/ReadView'
 import { readSectionHref, readSections, type Read, type ReadSection } from './food/reads'
 import { categories } from './food/recipes/recipes'
 
-// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes, grains, meat & fish, dairy,
+// #food shows the recipes, #food/<id> a catalogue (fruit, vegetables, legumes & grains, meat, fish & dairy,
 // nuts & seeds, herbs & spices) or the readings, a section of articles
-const order = ['recipes', 'readings', 'fruit', 'vegetables', 'legumes', 'grains', 'meat', 'dairy', 'nuts', 'herbs']
+const order = ['recipes', 'readings', 'fruit', 'vegetables', 'legumes', 'meat', 'nuts', 'herbs']
 const sections = [
   { id: 'recipes', label: 'recipes', href: '#food' },
   ...readSections.map((section) => ({ id: section.id, label: section.label, href: readSectionHref(section) })),

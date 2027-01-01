@@ -6,7 +6,7 @@ chia seeds · *Salvia hispanica* · семена чиа · sementes de chia
 
 **výživové hodnoty (na 100 g):** 422 kcal, tuky 29,0 g (z toho nasycené 3,3 g), sacharidy 2,5 g (z toho cukry 1,0 g), vláknina 33,0 g, bílkoviny 21,3 g, sůl 0 g.
 
-**původ:** Pochází ze Střední Ameriky (Mexiko, Guatemala). Pěstovali ji už Aztékové a Mayové. Dnes se pěstuje hlavně v Latinské Americe.
+**původ:** Pochází ze Střední Ameriky, pěstovali již Aztékové a Mayové. Dnes se pěstuje hlavně v Latinské Americe.
 
 **část rostliny, která se používá:** semeno
 
